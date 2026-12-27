@@ -170,7 +170,7 @@ small artifact. One-constant mutant grades 960/1200, so the grader can fail.
 
 | Benchmark | Result | Limit |
 |---|---|---|
-| JsDeObsBench hardest configs, AST gate | 240/240 on both configs | sandboxed, official evaluator not run |
+| JsDeObsBench hardest configs, AST gate | 720/720 on both configs, 120 programs each | sandboxed, official evaluator not run, generic stdin cap stated |
 | Real-time fresh sample, 4 protectors | 237/237 per artifact | own sample, not blind |
 | AgentRE-Bench, pre-pass only | 0.5728/1.0 | zero model reasoning |
 | State machine adversarial grid | 1482/1482 | own sample |

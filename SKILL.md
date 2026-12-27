@@ -580,3 +580,20 @@ Papers round 2, 15 beyond the cataloged 71:
   agent-environment fingerprinting exists; live-with-packer evasion can beat
   unpacking on Android.
 - Attempt budget: about 3 failures in a lane, then switch lane.
+
+## Integrity-as-key (PrimeVeil Antheia pattern)
+
+Some protectors tie tampering to execution data instead of a validation
+result: the decryption key for protected constants derives from a hash of
+the code itself. Patch, instrument, rename, or beautify and outputs go
+silently wrong. No crash, no branch to flip, no checksum error to find.
+Detect it with a trivial patch: parenthesize one expression in a copy; if
+outputs change with no error, it is integrity-as-key. Counter: never patch
+the artifact you measure. Run pristine as oracle and recover constants by
+ratio and linear probing, or capture decrypted state in-situ via inspector
+pause or heap snapshot without rewriting hashed source. Differential-verify
+reconstruction against pristine only; a patched copy matching itself proves
+nothing. Server-key activation variants move the key off-device; then
+pristine-oracle probing is the only lane and internals stay unrecovered,
+say so. Isolate each artifact variant in its own module scope when testing;
+direct eval leaks bindings between variants and manufactures false passes.
