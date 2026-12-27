@@ -1,3 +1,8 @@
+---
+name: stormbreaker
+description: Recover real logic from obfuscated, packed, virtualized, or anti-LLM-protected artifacts you own or are authorized to test, by execution, coverage, sink-backward slicing, decoder oracles, and differential proof instead of reading decoys.
+---
+
 # Stormbreaker: Anti-Obfuscation Skill
 
 Use when reverse engineering, auditing, or reconstructing an authorized artifact that
@@ -501,3 +506,51 @@ Papers round 2, 15 beyond the cataloged 71:
 - YARA anti-VM library: 94 techniques, 9 categories, per-category precision;
   timing checks are low precision. Clean early exit is evidence, not nothing.
 - DBI transparency budget: price detectability per instrumentation method.
+
+## Gap closures, real experiments 28 Dec 2026
+
+- Inspector coverage closes debug-protection hang: in-process node:inspector
+  precise coverage plus forced exit, 241 functions, 610 ms, clean exit, where
+  NODE_V8_COVERAGE hangs with zero files. Differential witness works.
+- PyArmor runtime snapshot mostly closes: runpy globals leak constants
+  plaintext, functions directly callable, differential 300/300, code constants
+  17/18 including checksum parameters. Bytecode stays armored and disassembly
+  can segfault; snapshot attempts must be subprocess-isolated.
+- Checksum synthesis closed for linear: structured field-wise probing recovers
+  exact weights, modulus, target in about 3.3k queries, differential 2000/2000
+  including harder variants. Non-linear checksum is detected by linearity
+  check, not solved; say so.
+- js-confuser witness closed: whole program hides inside a Function string;
+  hook the Function constructor to capture inner source, unfiltered inspector
+  coverage shows the real functions. Filename-filtered coverage is a trap.
+
+## Executable pipeline upgrades, competitor research 28 Dec 2026
+
+- Fail-closed rewrite gating: aliasing store, unresolved branch, ambiguous
+  dispatch, or failed proof means refusal with named reason, never guessed
+  output. Held-out differential tests gate every done claim; new protectors
+  optimize for models falsely claiming deobfuscation.
+- Node coverage via external CDP controller, Profiler domain only: spawn
+  inspect-brk, startPreciseCoverage, poll takePreciseCoverage every 100-250 ms
+  merging deltas, kill on timeout. Never enable Debugger domain by default.
+- Checksum sweep, do not sample: sweep last position over all symbols per
+  payload, model ladder from catalog CRC to weighted sum to GF(2)-affine to
+  Z3 sketch, promotion only on exact prediction over 100+ held-out payloads.
+- PyArmor three-rung ladder: fingerprint version, static unpack attempt,
+  runtime snapshot harness before import with audit hook and monitoring
+  capture, verify by re-execution diff. BCC/RFT reported as mode findings.
+- Named concretization policies for symbolic execution; never symbolically
+  execute through a symbolic-indexed CRC table.
+- Handler classification by final-store AST with mandatory alias map artifact;
+  name opcodes by symbolic effect, never mnemonics. Fake dispatchers with
+  VPC-mimicking counters are a named trap.
+- Lift-then-prove with refusal thresholds: flattening score, solver time, AST
+  size, unresolved targets reported; outside threshold, downgrade the claim.
+- Structural protection detection against seeded polymorphism; minimal-
+  execution decoder oracle; run-two-and-diff across deobfuscators.
+- Proof tiers: differential below SMT below certificate-checked. Bitwuzla for
+  QF_BV/MBA where Z3 is weak, concrete pre-filter first, verification after
+  every simplifier.
+- Agent discipline: scripts do math, model does semantics; pin tool versions,
+  cap tool output, layer ledger per peel, falsifiable hypotheses with
+  provenance tags.
