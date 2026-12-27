@@ -1,3 +1,5 @@
+![Stormbreaker: Execute. Slice. Prove. Evidence-backed anti-obfuscation for agent skills](assets/hero.png)
+
 # Stormbreaker
 
 ### Execute. Slice. Prove. Recover real logic from protected code without reading the decoys.
@@ -63,6 +65,35 @@ Named cases from brutal testing on our own samples, differential-graded:
    snapshot recovered constants 17/18, differential 300/300.
 5. **Checksum synthesis:** linear checksum recovered exactly from about 3.3k
    oracle queries, 2000/2000 differential.
+
+
+## In the box
+
+| | |
+|---|---|
+| **15 mechanism primitives** | Every protection tool maps to one of fifteen primitives, each with a counter and a stop condition. |
+| **11 format playbooks** | JS/TS/Electron, WASM, Python, Android, iOS, Java/Kotlin, .NET, Go/Rust, Flutter/React Native, native, model files. |
+| **158 cataloged tools and skills** | Defensive shields, opposing RE skills, web and native protectors, each verified or labeled claim. See `references/`. |
+| **86 papers absorbed** | Classic deobfuscation plus LLM-era evidence, each turned into a decision rule. |
+| **Measured benchmarks** | Differential grading and negative controls on every run. Paper ceilings labeled, never claimed. |
+
+Also in the box, honestly perpetually behind: new shields ship weekly, the
+catalog chases them, and the loop is research, test, update, repeat.
+
+## Use it when
+
+| Situation | Stormbreaker move |
+|---|---|
+| Your own shipped artifact reads as decoys | Coverage witness, sink slice, differential proof |
+| A protector hangs or poisons analysis | Inspector coverage, in-process route, profile diffing |
+| Constants are encoded or sealed | Decoder oracle, constant folding, checksum synthesis |
+| A VM hides the logic | Oracle pricing first, trace-free lifting branch, I/O equivalence |
+| Names lie | Behavior signature vectors, never name plausibility |
+
+## Works with
+
+Any agent that reads `SKILL.md`: Muse, Codex, Cursor, and skills.sh
+compatible agents. One install command, no runtime dependency.
 
 ## Benchmarks
 
