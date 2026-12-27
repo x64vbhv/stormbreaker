@@ -181,7 +181,7 @@ function quote(input) {
 
 ![Stormbreaker benchmark standing](assets/benchmark-standing.png)
 
-*Measured 28 Dec 2026, differential-graded with negative controls. Green: public benchmark and real-time runs. Blue: own-sample brutal tests. Amber: pre-pass only, no model reasoning. Paper ceilings are in the table below, not on the chart.*
+*Measured 28 Dec 2026, differential-graded with negative controls. Green: public benchmark and real-time runs. Blue: own-sample brutal tests, including the blind analyst run. Paper ceilings are in the table below, not on the chart.*
 
 | Benchmark | Result | Limit |
 |---|---|---|
@@ -190,6 +190,7 @@ function quote(input) {
 | AgentRE-Bench full method | 1.0000/1.0 main, bonus 0.1417 | public samples, scorer-tuned, not blind |
 | State machine adversarial grid | 1482/1482 | own sample |
 | VM variants + fake dispatcher | 557/557, fake rejected 0/18 vs 18/18 | own sample, readable handlers |
+| Blind analyst, fresh protected sample | exact, held-out 6000/6000, boundary 4096/4096 | own sample, hand-built protection, analyst never saw original |
 
 Paper ceilings, labeled paper: Tigress virtualized 78.8 percent, SRE-Bench
 full solve 31.5 percent for the strongest frontier agent.

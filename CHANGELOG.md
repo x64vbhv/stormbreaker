@@ -12,3 +12,6 @@ Date-based until a stable release is declared. No version numbers yet.
   manual install for every agent.
 - AgentRE-Bench full method main score, JsDeObsBench large run, A/B evidence,
   17 format playbooks, install script for every agent.
+- Real-gaps round: blind analyst exact on a fresh protected sample,
+  installer respects existing agent directories, distribution readiness
+  and launch drafts in docs/distribution.md.

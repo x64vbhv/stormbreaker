@@ -22,7 +22,7 @@ Readiness check against the published format rules:
 First real install registers the listing. Optional badge once listed:
 `[![skills.sh](https://skills.sh/b/x64vbhv/stormbreaker)](https://skills.sh/x64vbhv/stormbreaker)`
 
-Known gap: `SKILL.md` is about 715 lines, above the roughly 500-line
+Known gap: `SKILL.md` is about 744 lines, above the roughly 500-line
 guideline for progressive disclosure. The dated lesson sections are the
 bulk. Splitting them into `references/` is the next structural step; the
 routing table and stages stay in the main file.

@@ -1,6 +1,7 @@
 ---
 name: stormbreaker
 description: Recover real logic from obfuscated, packed, virtualized, or anti-LLM-protected artifacts you own or are authorized to test, by execution, coverage, sink-backward slicing, decoder oracles, and differential proof instead of reading decoys.
+license: MIT
 ---
 
 # Stormbreaker: Anti-Obfuscation Skill
@@ -665,8 +666,9 @@ probe-budget and delayed-divergence poisoning. State the harness model.
 
 ### Benchmark standing
 33 benchmarks cataloged. Runnable here: JsDeObsBench sandboxed subset
-720/720 both hardest configs with generic-input cap stated, AgentRE-Bench
-pre-pass 0.5728/1.0, BLA showcase 16/16. Not runnable honestly: SRE-Bench
+720/720 both hardest configs with generic-input cap stated, AgentRE-Bench full
+method 1.0000/1.0 main, bonus 0.1417, public samples scorer-tuned not blind;
+BLA showcase 16/16. Not runnable honestly: SRE-Bench
 private, Tigress artifacts unpublished, malware and live-server benchmarks
 never locally. Next runnable: CREBench, DecBench sample, JsDeObsBench
 official evaluator, AgentRE PE plus vocabulary mapping, CombiBench benign.
@@ -712,3 +714,31 @@ sealed functions:
 - Renaming is not hiding on any managed/native toolchain tested:
   reconstruction 400/400 each, mutant valid-only reporting required.
 - Rounding mode is part of logic: half-up vs bankers, test .5 boundaries.
+
+
+## Real-gaps loop, 28 Dec 2026: stranger, blind, distribution
+
+- Stranger install: an installer that creates every agent directory
+  litters a clean machine. Install into agent directories that already
+  exist, fall back to the shared agents directory, offer an explicit
+  all-agents flag, verify the installed file, and make re-runs idempotent.
+  Project-local installs must copy references and scripts with SKILL.md;
+  the main file alone strands its catalogs.
+- Skill size is a real cost: this file runs past the roughly 500-line
+  progressive-disclosure guideline. Routing and stages belong in the main
+  file; dated lesson sections belong in references, loaded on symptom.
+  Until split, say the size plainly instead of pretending it is lean.
+- Blind analyst test, fresh protected sample, analyst never saw the
+  original or grader: dictionary probing for encoded keys failed outright,
+  decoder-oracle evaluation recovered every key, constant, and error
+  string, coverage marked 60 decoy functions never-called, and the
+  reconstruction graded exact on held-out and boundary grids including a
+  checksum with an interaction term. Lesson order confirmed: when keys are
+  encoded, oracle before probing; probing a keyspace you cannot enumerate
+  is budget burn.
+- Grade valid-only beside overall: invalid-heavy grids inflate pass rates.
+  Boundary sweeps at every threshold are the cheap valid-case multiplier.
+- Distribution readiness is part of done: valid frontmatter name and
+  description, license stated, README install first, listing copy with
+  measured numbers and limits in the same breath, authorized-use framing
+  in every post. Traction is not a claim until installs exist.

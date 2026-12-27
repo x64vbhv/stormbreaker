@@ -57,3 +57,15 @@ are not our scores.
 | Java ProGuard 7.7.0 | 400/400, constant pool leaks strings+doubles |
 | Go garble -literals -tiny | 400/400, short keys in rodata, doubles plaintext |
 | .NET IL obf style (manual, Obfuscar install failed) | 400/400, XOR strings, IL doubles plaintext |
+
+
+## Real-gaps loop, 28 Dec 2026
+| Test | Result | Limit |
+|---|---|---|
+| Blind analyst, fresh protected sample | reconstruction exact: held-out 6000/6000 vs original (valid 647/647, invalid 5353/5353), boundary sweep 4096/4096, analyst self-test 9080/9080, mutant cap +0.01 mismatched 2030/6900 | own sample, hand-built protection (encoded constants/strings, decoys, flattened dispatch), analyst same model family |
+| Stranger install, clean HOME simulation | manual route 5/5 dirs complete (9 files each); fixed installer logic: clean machine 1 fallback dir, existing agents only, --all 5/5, re-run idempotent, no nesting | install logic simulated with an independent harness; npx route validated against published format rules, not executed |
+| Distribution readiness | skills.sh format rules pass (name, 237-char description, license, README install); awesome-list targets and launch drafts in docs/distribution.md | nothing posted or submitted; SKILL.md about 744 lines, above the 500-line guideline, split pending |
+
+## Server-relocated and blind fresh-sample, 28 Dec 2026
+| Server-relocated own client+server | static leaks 0/20, offline 0/20, in-domain 297/300, known promo 98/100, secret coupon 0/100, extrapolation 40/200, invalid 100/100, mutant 0/300, 1,280 queries |
+| Blind fresh protected sample | params 15/15, held-out 397/400, extrapolation 100/100, invalid 100/100, mutant 0/400 valid, leaks 0/11, 612 probes, parameter-blind only |
