@@ -36,3 +36,11 @@ are not our scores.
 - AgentRE-Bench full-agent gap, technique vocabulary mismatch.
 - PyArmor bytecode internals, non-linear checksum synthesis.
 - js-confuser inner readability, server-relocated logic.
+
+## Long loop, 28 Dec 2026
+- 33 global benchmarks cataloged. Next runnable: CREBench, DecBench sample,
+  JsDeObsBench official evaluator, AgentRE PE plus vocabulary mapping.
+- 7 residual failures measured and fixed into SKILL.md: computed sentinel,
+  non-linear checksum, stateful decoder poisoning, profile-gradient vote,
+  sanitizer delayed divergence, probe-budget decoy, t-way narrow rule.
+- 12 new papers, 18 protection plus 11 opposing RE skills/tools found.

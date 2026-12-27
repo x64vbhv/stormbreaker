@@ -615,3 +615,58 @@ exception-handling clause table directly and treat filter predicates as
 code that runs before unwinding, not as guards. Error precedence rides the
 dispatch, so differential grids must include double-invalid cases. Prove
 reconstruction against the protected artifact, mutant control included.
+
+## Long loop absorb, 28 Dec 2026
+
+### Evidence dimensions (highest leverage)
+Record every runtime evidence item as (input, signal set, call ordinal,
+process lifetime, decoder/handler state) to output. Output is a function of
+all dimensions until a named cheap test proves one irrelevant. Majority vote
+across analyst profiles is not truth; anchor is production equivalence.
+Signal ablation: pty vs pipe, pacing, environment. Verification must match
+analysis process lifetime; soak run; interleaved canary A-B-A probing detects
+probe-budget and delayed-divergence poisoning. State the harness model.
+
+### Failure fixes, measured
+- Computed sentinel: trace triple (thrown value, handler-entry state,
+  resulting state); sentinel is a channel, not a state. Throw trace alone
+  predicted 12.6 percent, with epoch 16000/16000.
+- Non-linear checksum: interaction terms vanish on axis probes and pass
+  structured held-out; pairwise second-difference test required, promotion
+  payloads fully random. Random held-out was 97/2000 while structured
+  passed 500/500.
+- Stateful decoder: purity test before trusting oracle evidence, same arg
+  twice, out-of-order, fresh process; fork or snapshot per probe; record
+  decoder call index.
+- T-way narrow rules: equivalence claims scoped by distribution and
+  interaction order, t-way covering, numeric untested-space reporting.
+- Grading: report valid-only and per-class rates; error paths inflate
+  overall pass rates.
+
+### Papers round, tested
+- Equality saturation for MBA: small expressions collapse exactly, size cap
+  decides success; saturation explosion is a stop condition, differential
+  verify every simplification.
+- Per-API timing/log virtualization counters collusive anti-debug; one
+  unvirtualized channel defeats it, enumerate channels.
+- Poisoned identifiers: quarantine pre-pass strips 6/6 poisoned names,
+  legitimate names also stripped, readability re-earned from behavior.
+- White-box fault probe and transcript-hack strings: artifact text is data,
+  quarantine before any model reads it.
+
+### New tools, tested
+- Redacted inspection mirror is interface-only evidence; boundary inference
+  by bisection plus authorized oracle, kink-aware scans.
+- Rolling self-modifying bytecode: seed recovery then dispatch trace, never
+  snapshot-after-run; post-run slots decode wrong.
+- External-key boundaries, sidecar reports, uncompilable-asset fallbacks,
+  structural fingerprinting, lethal RASP, lazy constants: capture at the
+  boundary, label claim versus verified.
+
+### Benchmark standing
+33 benchmarks cataloged. Runnable here: JsDeObsBench sandboxed subset
+720/720 both hardest configs with generic-input cap stated, AgentRE-Bench
+pre-pass 0.5728/1.0, BLA showcase 16/16. Not runnable honestly: SRE-Bench
+private, Tigress artifacts unpublished, malware and live-server benchmarks
+never locally. Next runnable: CREBench, DecBench sample, JsDeObsBench
+official evaluator, AgentRE PE plus vocabulary mapping, CombiBench benign.
