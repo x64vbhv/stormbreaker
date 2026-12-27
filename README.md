@@ -10,10 +10,10 @@ identifiers, token-budget tar pits, and prompt bait. Stormbreaker executes
 first, measures coverage, slices backwards from sinks, treats decoders as
 oracles, and proves every reconstruction with differential tests.
 
-![GitHub stars](https://img.shields.io/github/stars/x64vbhv/stormbreaker)
-![License](https://img.shields.io/github/license/x64vbhv/stormbreaker)
+![GitHub stars](https://img.shields.io/github/stars/x64vbhv/stormbreaker?style=flat-square)
+![License](https://img.shields.io/github/license/x64vbhv/stormbreaker?style=flat-square)
 
-Quick Start · Showcases · Benchmarks · How It Works · Evidence and Limits · FAQ
+[Quick Start](#quick-start) · [Showcases](#showcases) · [Benchmarks](#benchmarks) · [How It Works](#how-it-works) · [Evidence and Limits](#evidence-and-limits) · [FAQ](#faq)
 
 ---
 
@@ -107,6 +107,7 @@ compatible agents. One install command, no runtime dependency.
 | Real-time fresh sample, 4 protectors | 237/237 per artifact | own sample, not blind |
 | AgentRE-Bench, pre-pass only | 0.5728/1.0 | zero model reasoning |
 | State machine adversarial grid | 1482/1482 | own sample |
+| VM variants + fake dispatcher | 557/557, fake rejected 0/18 vs 18/18 | own sample, readable handlers |
 
 Paper ceilings, labeled paper: Tigress virtualized 78.8 percent, SRE-Bench
 full solve 31.5 percent for the strongest frontier agent.
