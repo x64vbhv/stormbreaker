@@ -113,6 +113,8 @@ Fresh own sample, pricing plus checksum, javascript-obfuscator high:
 1,806 B to 28,136 B, one line. Two independent agent attempts, same model,
 neither saw the original or grader. Held-out grading on 1,200 cases.
 
+![Protected code in, proven logic out: before 28136 bytes one line, after recovered logic, 491/1200 without skill, 1200/1200 with Stormbreaker](assets/before-after.png)
+
 ![Without Stormbreaker: 491/1200, strings guessed wrong, no self-proof](assets/evidence-without.png)
 
 ![With Stormbreaker: 1200/1200, all exact via decoder oracle, self-proof 32930/32930](assets/evidence-with.png)

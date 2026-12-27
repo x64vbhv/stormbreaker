@@ -597,3 +597,21 @@ nothing. Server-key activation variants move the key off-device; then
 pristine-oracle probing is the only lane and internals stay unrecovered,
 say so. Isolate each artifact variant in its own module scope when testing;
 direct eval leaks bindings between variants and manufactures false passes.
+
+## Exception-dispatch control flow
+
+Some protectors move real edges out of the branch graph: transitions are
+throws of sentinel values caught by a handler (DashO try/catch obfuscation,
+.NET exception-clause and filter dispatch, JS staged sentinel throws).
+Deflatteners and branch CFG recovery cannot see these edges, and branch
+coverage misattributes which condition selected the handler. Detect it by
+throw density and catch bodies that set state instead of handling errors.
+Counter in order: extract the dispatch graph as set difference, thrown
+sentinel states versus case states versus catch-check states; decoy handlers
+check states that are never thrown. If sentinels are computed rather than
+literal, trace throws dynamically: inspector exception-pause, first-chance
+exception events, or stack hooks at Error construction. In .NET read the
+exception-handling clause table directly and treat filter predicates as
+code that runs before unwinding, not as guards. Error precedence rides the
+dispatch, so differential grids must include double-invalid cases. Prove
+reconstruction against the protected artifact, mutant control included.
