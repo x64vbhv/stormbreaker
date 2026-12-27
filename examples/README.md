@@ -14,3 +14,5 @@ Worked recoveries from brutal testing on our own samples, differential-graded:
    557/557 differential.
 
 Full method in `SKILL.md`. Benchmarks and limits in the root README.
+7. **With vs without:** 1200/1200 held-out with the skill, 491/1200 without.
+8. **AgentRE-Bench:** full method main 1.0000/1.0, bonus 0.1417, limits stated.

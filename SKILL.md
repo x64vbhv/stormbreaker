@@ -700,3 +700,15 @@ sealed functions:
 - Redteam self-check: run your own decoy sample through the method before
   claiming a counter works; a counter that only beats known signatures dies
   on rotation, behavior fingerprints transfer.
+
+## Toolchain loop, 28 Dec 2026: Java, Go, .NET
+
+- ProGuard/R8 renaming leaks constant pool: javap -v lists strings and
+  doubles. Grep constant pool before oracle probing.
+- Garble -literals -tiny still leaves short map keys packed in rodata blob
+  and double constants plaintext. Check blob, not strings lines.
+- .NET string XOR hides keys, IL double immediates remain plaintext;
+  decoder method is a one-call oracle.
+- Renaming is not hiding on any managed/native toolchain tested:
+  reconstruction 400/400 each, mutant valid-only reporting required.
+- Rounding mode is part of logic: half-up vs bankers, test .5 boundaries.

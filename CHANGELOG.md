@@ -10,3 +10,5 @@ Date-based until a stable release is declared. No version numbers yet.
   VM fake dispatcher, with-vs-without A/B evidence.
 - README: hero, evidence cards, code before/after, benchmark chart,
   manual install for every agent.
+- AgentRE-Bench full method main score, JsDeObsBench large run, A/B evidence,
+  17 format playbooks, install script for every agent.

@@ -52,3 +52,8 @@ are not our scores.
 | Firmware inflated header | 4 GB declared vs 13 KB actual rejected, config exact |
 | Sealed decrypt-at-call oracle | rate exact, differential 500/500 |
 | install.sh every-agent | 5/5 directories, verified in clean HOME |
+
+## Toolchain loop, 28 Dec 2026
+| Java ProGuard 7.7.0 | 400/400, constant pool leaks strings+doubles |
+| Go garble -literals -tiny | 400/400, short keys in rodata, doubles plaintext |
+| .NET IL obf style (manual, Obfuscar install failed) | 400/400, XOR strings, IL doubles plaintext |
