@@ -68,6 +68,8 @@ Named cases from brutal testing on our own samples, differential-graded:
 
 ![Stormbreaker benchmark standing](assets/benchmark-standing.png)
 
+*Measured 28 Dec 2026, differential-graded with negative controls. Green: public benchmark and real-time runs. Blue: own-sample brutal tests. Amber: pre-pass only, no model reasoning. Paper ceilings are in the table below, not on the chart.*
+
 | Benchmark | Result | Limit |
 |---|---|---|
 | JsDeObsBench hardest configs, AST gate | 240/240 on both configs | sandboxed, official evaluator not run |

@@ -554,3 +554,29 @@ Papers round 2, 15 beyond the cataloged 71:
 - Agent discipline: scripts do math, model does semantics; pin tool versions,
   cap tool output, layer ledger per peel, falsifiable hypotheses with
   provenance tags.
+
+## Loop research absorb, 28 Dec 2026
+
+- BLA 3.13/3.14 counters: never patch self-seal digest literals; seed-derived
+  section names and RTTI stems are noise; tarpit seed enumeration is dead at
+  28 bits; decoys can now feed sinks, so proof means feeds a sink, not merely
+  executes; expect signature rotation, behavior fingerprints transfer.
+- REA attacker model is budget-aware and retry-guided, not budget-capped; pin
+  tool versions, minors break schemas.
+- Island hardening routes each hardened island to SMT or oracle individually.
+  Unity decoys rank by execution and sink, never name plausibility. Point-
+  function checks give oracle probing no gradient; pivot to runtime state
+  capture and say so.
+- Capture points: .NET pool-at-load and IL-at-JIT, Kotlin metadata mining for
+  R8 recovery, Flutter object-pool pivot.
+- Pushan structural CFG recovery is the strongest devirtualization recipe;
+  fingerprint VM diversification before lifter choice.
+- Compiler optimization alone shrinks over half of MBA expressions, but
+  flag-state hardening deceives stateless simplifiers; differential-test every
+  simplification on real CPU semantics.
+- Compile-only repair gates are fake: near-total compilation, under half
+  re-executable. Execution plus symbolic counterexample gates are mandatory.
+- Debuggers counter only about 27 percent of anti-debugging techniques;
+  agent-environment fingerprinting exists; live-with-packer evasion can beat
+  unpacking on Android.
+- Attempt budget: about 3 failures in a lane, then switch lane.
