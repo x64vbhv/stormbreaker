@@ -1,8 +1,12 @@
+<div align="center">
+
 ![Stormbreaker: Execute. Slice. Prove. Evidence-backed anti-obfuscation for agent skills](assets/hero.png)
 
 # Stormbreaker
 
 ### Execute. Slice. Prove. Recover real logic from protected code without reading the decoys.
+
+</div>
 
 **The anti-obfuscation agent skill.** Protection tools now blind AI
 reverse-engineering agents with decoy functions, honey source maps, giant
@@ -10,13 +14,19 @@ identifiers, token-budget tar pits, and prompt bait. Stormbreaker executes
 first, measures coverage, slices backwards from sinks, treats decoders as
 oracles, and proves every reconstruction with differential tests.
 
-![GitHub stars](https://img.shields.io/github/stars/x64vbhv/stormbreaker?style=flat-square)
-![License](https://img.shields.io/github/license/x64vbhv/stormbreaker?style=flat-square)
+<div align="center">
+
+[![GitHub stars](https://img.shields.io/github/stars/x64vbhv/stormbreaker?style=for-the-badge&color=1f6feb)](https://github.com/x64vbhv/stormbreaker/stargazers)
+[![License](https://img.shields.io/github/license/x64vbhv/stormbreaker?style=for-the-badge&color=8957e5)](LICENSE)
+[![Last commit](https://img.shields.io/github/last-commit/x64vbhv/stormbreaker?style=for-the-badge&color=238636)](https://github.com/x64vbhv/stormbreaker/commits/main)
 
 [Quick Start](#quick-start) · [Showcases](#showcases) · [Benchmarks](#benchmarks) · [How It Works](#how-it-works) · [Evidence and Limits](#evidence-and-limits) · [FAQ](#faq)
 
+</div>
+
 ---
 
+> [!WARNING]
 > **Authorized use only.** Artifacts you own or are authorized to test: your
 > own builds, scoped engagements, CTF and crackme challenges, open-source
 > artifacts, malware in an isolated sandbox. Not for cloning products,
@@ -43,23 +53,22 @@ not recover and why.
 <details>
 <summary>Manual install for every agent</summary>
 
-One command installs Stormbreaker into every agent skills directory that
-exists on your machine, and creates the common ones:
+Clone and run the installer. It installs into the agent skills
+directories that already exist on your machine (Muse, Codex, Cursor,
+OpenCode, agents) and creates none you do not use:
 
 ```bash
 git clone https://github.com/x64vbhv/stormbreaker /tmp/stormbreaker
-for d in ~/.claude/skills ~/.codex/skills ~/.cursor/skills ~/.config/opencode/skills ~/.agents/skills; do
-  mkdir -p "$d/stormbreaker"
-  cp /tmp/stormbreaker/SKILL.md /tmp/stormbreaker/skill.yaml "$d/stormbreaker/"
-  cp -r /tmp/stormbreaker/references /tmp/stormbreaker/scripts "$d/stormbreaker/"
-done
-echo "Stormbreaker installed for Muse, Codex, Cursor, OpenCode, and agents"
+cd /tmp/stormbreaker && ./install.sh
 ```
 
-Or run `./install.sh` from a clone, same result, tested.
+`./install.sh --all` creates and installs into every common agent
+directory instead. Re-running is safe; it overwrites the skill copy.
 
-Project-local instead of global: copy `SKILL.md` into your repo at
-`.claude/skills/stormbreaker/SKILL.md` or `.agents/skills/stormbreaker/SKILL.md`.
+Project-local instead of global: copy the whole skill folder contents
+(`SKILL.md`, `skill.yaml`, `references/`, `scripts/`) into your repo at
+`.claude/skills/stormbreaker/` or `.agents/skills/stormbreaker/`. Copying
+`SKILL.md` alone leaves the reference catalogs behind.
 
 </details>
 
@@ -67,17 +76,13 @@ Project-local instead of global: copy `SKILL.md` into your repo at
 
 Named cases from brutal testing on our own samples, differential-graded:
 
-1. **WASM balloon:** 552 B to 6.88 MB, 253 exports, 12,024-char names. Exact
-   recovery, aliases grouped by behavior signature.
-2. **Coverage poisoning:** anti-analysis sample served 64/64 decoy outputs
-   under instrumentation with self-consistent checksums. Multi-profile
-   differential exposed it.
-3. **Debug-protection hang:** javascript-obfuscator maximum never exits and
-   coverage never flushes. Inspector-protocol coverage closed it in 610 ms.
-4. **PyArmor snapshot:** best static hiding tested, zero leaks. Runtime
-   snapshot recovered constants 17/18, differential 300/300.
-5. **Checksum synthesis:** linear checksum recovered exactly from about 3.3k
-   oracle queries, 2000/2000 differential.
+| Case | What the protector did | Result |
+|---|---|---|
+| **WASM balloon** | 552 B to 6.88 MB, 253 exports, 12,024-char names | Exact recovery, aliases grouped by behavior signature |
+| **Coverage poisoning** | 64/64 decoy outputs under instrumentation, self-consistent checksums | Multi-profile differential exposed it |
+| **Debug-protection hang** | javascript-obfuscator maximum never exits, coverage never flushes | Inspector-protocol coverage closed it in 610 ms |
+| **PyArmor snapshot** | Best static hiding tested, zero leaks | Runtime snapshot constants 17/18, differential 300/300 |
+| **Checksum synthesis** | Linear checksum hidden behind encoding | Exact from about 3.3k oracle queries, 2000/2000 |
 
 
 ## In the box
@@ -91,7 +96,7 @@ Named cases from brutal testing on our own samples, differential-graded:
 | **Measured benchmarks** | Differential grading and negative controls on every run. Paper ceilings labeled, never claimed. |
 
 Also in the box, honestly perpetually behind: new shields ship weekly, the
-catalog chases them, and the loop is research, test, update, repeat.
+catalog chases them, and the catalog is maintained against current releases.
 
 ## Use it when
 
@@ -105,8 +110,13 @@ catalog chases them, and the loop is research, test, update, repeat.
 
 ## Works with
 
-Any agent that reads `SKILL.md`: Muse, Codex, Cursor, and skills.sh
-compatible agents. One install command, no runtime dependency.
+Any agent that reads `SKILL.md`. One install command, no runtime dependency.
+
+| Agent | Route |
+|---|---|
+| Muse, Codex, Cursor, OpenCode | `npx skills add x64vbhv/stormbreaker` or `./install.sh` |
+| skills.sh compatible agents | `npx skills add x64vbhv/stormbreaker` |
+| Anything else | Copy `SKILL.md`, `skill.yaml`, `references/`, `scripts/` into its skills directory |
 
 
 ## Evidence: with vs without
@@ -162,9 +172,10 @@ function quote(input) {
 }
 ```
 
-Honest caveat: the naive attempt was faster. The skill won on completeness
-and proof, not speed, and skill-read overhead outweighs text saving on one
-small artifact. One-constant mutant grades 960/1200, so the grader can fail.
+> [!NOTE]
+> Honest caveat: the naive attempt was faster. The skill won on completeness
+> and proof, not speed, and skill-read overhead outweighs text saving on one
+> small artifact. One-constant mutant grades 960/1200, so the grader can fail.
 
 ## Benchmarks
 
@@ -193,6 +204,12 @@ flowchart LR
   D --> E[Decoder oracle]
   E --> F[Reconstruct]
   F --> G[Differential proof]
+  classDef strip fill:#1f6feb,color:#fff,stroke:#1f6feb
+  classDef witness fill:#8957e5,color:#fff,stroke:#8957e5
+  classDef prove fill:#238636,color:#fff,stroke:#238636
+  class A,B strip
+  class C,D,E witness
+  class F,G prove
 ```
 
 Built from a public catalog of about 45 agent skills, 44 web tools, 69
@@ -249,9 +266,12 @@ with handler coverage reported.
 ## Repository layout
 
 - `SKILL.md` the skill playbook
+- `BENCHMARKS.md` every measured result with limits
 - `references/` research catalogs
-- `scripts/` coverage summarizer
-- `assets/` benchmark graph
+- `scripts/` coverage summarizer and checks
+- `assets/` hero, evidence, benchmark graph
+- `install.sh` installer for existing agent directories, `--all` for every agent
+- `docs/distribution.md` listing readiness and launch drafts
 
 ## Contributing
 

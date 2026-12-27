@@ -2,7 +2,7 @@
 
 Rules for agents working on Stormbreaker:
 
-- Authorized artifacts only. See SECURITY.md and SCOPE.md.
+- Authorized artifacts only. See SECURITY.md.
 - Measured evidence only. Label modeled versus measured, include negative
   controls, never fabricate scores or screenshots.
 - No personal names in public files. License copyright is Stormbreaker

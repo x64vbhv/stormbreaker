@@ -37,7 +37,7 @@ are not our scores.
 - PyArmor bytecode internals, non-linear checksum synthesis.
 - js-confuser inner readability, server-relocated logic.
 
-## Long loop, 28 Dec 2026
+## Field notes
 - 33 global benchmarks cataloged. Next runnable: CREBench, DecBench sample,
   JsDeObsBench official evaluator, AgentRE PE plus vocabulary mapping.
 - 7 residual failures measured and fixed into SKILL.md: computed sentinel,
@@ -45,7 +45,7 @@ are not our scores.
   sanitizer delayed divergence, probe-budget decoy, t-way narrow rule.
 - 12 new papers, 18 protection plus 11 opposing RE skills/tools found.
 
-## Absorb-best loop, 28 Dec 2026
+## Field notes
 | Test | Result |
 |---|---|
 | SQLite trap recovery | exact, differential 600/600, mutant 0/600 |
@@ -53,7 +53,7 @@ are not our scores.
 | Sealed decrypt-at-call oracle | rate exact, differential 500/500 |
 | install.sh every-agent | 5/5 directories, verified in clean HOME |
 
-## Toolchain loop, 28 Dec 2026
+## Field notes
 | Java ProGuard 7.7.0 | 400/400, constant pool leaks strings+doubles |
 | Go garble -literals -tiny | 400/400, short keys in rodata, doubles plaintext |
 | .NET IL obf style (manual, Obfuscar install failed) | 400/400, XOR strings, IL doubles plaintext |

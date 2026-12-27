@@ -555,7 +555,7 @@ Papers round 2, 15 beyond the cataloged 71:
   cap tool output, layer ledger per peel, falsifiable hypotheses with
   provenance tags.
 
-## Loop research absorb, 28 Dec 2026
+## Field notes
 
 - BLA 3.13/3.14 counters: never patch self-seal digest literals; seed-derived
   section names and RTTI stems are noise; tarpit seed enumeration is dead at
@@ -616,7 +616,7 @@ code that runs before unwinding, not as guards. Error precedence rides the
 dispatch, so differential grids must include double-invalid cases. Prove
 reconstruction against the protected artifact, mutant control included.
 
-## Long loop absorb, 28 Dec 2026
+## Field notes
 
 ### Evidence dimensions (highest leverage)
 Record every runtime evidence item as (input, signal set, call ordinal,
@@ -671,7 +671,7 @@ private, Tigress artifacts unpublished, malware and live-server benchmarks
 never locally. Next runnable: CREBench, DecBench sample, JsDeObsBench
 official evaluator, AgentRE PE plus vocabulary mapping, CombiBench benign.
 
-## Absorb-best loop, 28 Dec 2026: BLA and REA lines
+## Field notes
 
 Format breadth absorbed from BLA (26 shields) and REA (firmware, packaged,
 captures), each with a stop condition:
@@ -701,7 +701,7 @@ sealed functions:
   claiming a counter works; a counter that only beats known signatures dies
   on rotation, behavior fingerprints transfer.
 
-## Toolchain loop, 28 Dec 2026: Java, Go, .NET
+## Field notes
 
 - ProGuard/R8 renaming leaks constant pool: javap -v lists strings and
   doubles. Grep constant pool before oracle probing.
