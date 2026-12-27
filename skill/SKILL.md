@@ -347,3 +347,20 @@ JS execution correctness, JsDeObsBench gap 37.4 percent failure:
   literal type, not only strings.
 - Double-invalid inputs are mandatory grid cases: first VM build failed
   248 of 5,280 on error precedence, invisible to valid-input tables.
+
+## Benchmark track lessons, 28 Dec 2026
+
+- Vendor modeled amplification is not measured cost: BLA showcase modeled
+  1293.6x token amplification, independent measurement 1.86x to 3.58x. Always
+  label modeled versus measured.
+- Fresh-sample discipline works: SystemRandom constants, sealed config, hardest
+  intensity, reconstruction 300/300, negative control failed 15/60. Template
+  structure contamination remains a stated limit of substitute suites.
+- Native hardening can leak plainly: trigger constant sat as a plain compare
+  immediate, strings survived, score only 68. Grep immediates and strings in
+  hardened natives before any deep work; two probes recovered the formula.
+- Decoder-oracle hook recovers secrets despite decoy alphabet flooding; hook
+  the decoder, do not enumerate the alphabet.
+- Public benchmark reality: SRE-Bench is hosted-only, Tigress artifacts are
+  not public, REA showcase has no grader. No score is claimed for benchmarks
+  that cannot run; substitutes are labeled smaller than the real thing.
