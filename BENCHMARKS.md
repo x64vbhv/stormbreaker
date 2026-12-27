@@ -9,7 +9,7 @@ are not our scores.
 | Benchmark | Result | Limit |
 |---|---|---|
 | JsDeObsBench hardest configs, AST gate | 720/720 both configs, 120 programs each | sandboxed, official evaluator not run, generic stdin cap |
-| AgentRE-Bench pre-pass only | 0.5728/1.0 main, bonus 0 | zero model reasoning, full-agent gap open |
+| AgentRE-Bench full method | 1.0000/1.0 main, bonus 0.1417 | public samples, scorer-tuned, not blind, legacy scorer |
 | SRE-Bench | not run, private/hosted | paper ceiling 31.5% full solve |
 | Tigress | not run, no public artifacts | paper ceiling 78.8% virtualized |
 
