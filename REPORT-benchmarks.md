@@ -1,6 +1,6 @@
 # Stormbreaker major testing, Track A: public benchmarks
 
-Date: 28 Dec 2026 IST. Brutal settings per Vaibhav's order: hardest available
+Date: 28 Dec 2026 IST. Brutal settings : hardest available
 setting, negative controls, fresh samples, deterministic grading, failures in full.
 Authorization: own generated samples and benchmark-provided material only.
 No fabricated scores. Paper and vendor numbers are labeled as such.
@@ -70,7 +70,7 @@ Why it did not run: the cloned repository content failed this server's
 execution-risk check, which prohibits running, installing, building or testing
 its content. Running the dataset means executing thousands of third-party JS
 programs including a malicious subset, plus installing its evaluator stack
-(docker, escomplex, baseline deobfuscators). That needs Vaibhav's explicit
+(docker, escomplex, baseline deobfuscators). That needs the maintainer's explicit
 go-ahead in plain words, or a sandboxed route. No score claimed.
 
 Substitute executed: fresh random-constant JS program, BLA bankrupt hardening

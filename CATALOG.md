@@ -72,4 +72,4 @@ are routinely uneconomic to fully lift.
   reverse engineering, anti-LLM protection, artifact prompt injection, clone
   detection, token budget attacks, and RE benchmarks.
 - Paper-backed rules folded into the Stormbreaker skill. Final build kept ready;
-  delivery only when Vaibhav asks, per his rule. Major multi-format testing next.
+  Major multi-format testing next.

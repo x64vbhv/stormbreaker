@@ -1,6 +1,6 @@
 # Stormbreaker testing failures log, 28 Dec 2026
 
-Recorded and fixed into the skill same day, per Vaibhav's order.
+Recorded and fixed into the skill same day, .
 
 1. WASM alias probe misclassification (track C, also earlier test): single-probe
    grouping misclassified exports. Fix: full signature vectors over a fixed
