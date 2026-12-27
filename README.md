@@ -75,6 +75,19 @@ The universal counter order:
 9. Reconstruction proven by differential tests with negative controls
 10. Feedback loop: every failure recorded, fixed into the skill
 
+## Benchmarks
+
+![Stormbreaker benchmark standing](assets/benchmark-standing.png)
+
+Measured, differential-graded, with negative controls. Paper ceilings are
+labeled paper; pre-pass-only scores are labeled pre-pass only.
+
+| Benchmark | Result | Note |
+|---|---|---|
+| JsDeObsBench hardest configs, AST gate | 240/240 on both configs | sandboxed, official evaluator not run |
+| Real-time fresh sample, 4 protectors | 237/237 per artifact | BLA, javascript-obfuscator, js-confuser, PyArmor |
+| AgentRE-Bench, deterministic pre-pass only | 0.5728/1.0 | zero model reasoning, gap stated plainly |
+
 ## Evidence and limits
 
 Measured on our own samples, differential-graded. Modeled vendor numbers are

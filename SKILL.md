@@ -7,11 +7,34 @@ instead of by reading whatever the protection wants read.
 
 Built 28 Dec 2026 from a public catalog of about 45 BLA-like and opposing agent
 skills, 44 web/WASM/Python protection tools, 69 native/mobile/Java/.NET/Go tools,
-and 71 research papers (38 classic, 33 LLM-era)
-tools. Full catalogs: `references/research-agent-skills.md`,
+and 71 research papers (38 classic, 33 LLM-era). Full catalogs: `references/research-agent-skills.md`,
 `references/research-web-tools.md`, `references/research-native-mobile-tools.md`.
 Organized by mechanism, never by brand. Brands are combinations of the primitives
 below; new brands do not need a new skill.
+
+
+## Symptom routing, start here
+
+| Symptom | First move |
+|---|---|
+| Huge file, decoys, giant names | Pre-pass summarize, never read raw; coverage witness |
+| Strings encoded, RC4/base64 arrays | Decoder oracle hook; per-literal-type leak grep first |
+| Control-flow flattening, dead code | AST pipeline (webcrack class) with execution gate per stage |
+| Packed or encrypted | Unpack attempt first; write-then-execute trace |
+| Bytecode VM, encoded handlers | Oracle-first pricing; handler effect identification; I/O equivalence |
+| Anti-debug, timing, integrity checks | Multi-profile differential before trusting any evidence |
+| Process hangs, debug protection | In-process forced-exit; inspector-protocol coverage |
+| Constants hidden, formula unknown | Oracle probing grid; synthesis only for residue |
+| Server-relocated logic | Protocol analysis only; say the ceiling plainly |
+
+Budgets, defaults: probe timeout 5 s, differential grid 200+ adversarial
+cases including double-invalid inputs, raw read cap 200 lines per slice,
+names truncated to 48 chars. Stage-skip rule: when pre-pass leaks every
+constant and structure, skip to reconstruction and grading; do not run stages
+for ceremony. Default profiles for multi-profile differential: plain run vs
+coverage-instrumented run; add a third profile when outputs disagree.
+Partial declaration threshold: name recovery partial when any named question
+stays unanswered after oracle, coverage and AST routes; never round up.
 
 ## Authorization gate, first and always
 
@@ -443,3 +466,38 @@ published full-agent mean 87.37/100 is the gap to close, stated plainly.
   zero leaks. Both yield logic to probing, checksum internals stay partial at
   about 1/95 valid-code density. Runtime snapshot remains the untested step.
 - Token discipline held: a 2.88 MB artifact was never read raw.
+
+## Defensive POV hardening and papers round 2, 28 Dec 2026
+
+Attacks by a protection designer who read this skill, and counters:
+- Sanitizer-aware bait makes the sanitized copy diverge from the shipped
+  artifact. Differential-verify the sanitized copy against the original
+  before trusting any evidence from it. Cheapest fix, highest priority.
+- Decoys can fake coverage diffs. Cross-method witness correlation required;
+  disagreement between methods is poisoning evidence.
+- Oracle probing can be detected: query budgets, probe-pattern detection,
+  stateful decoders returning plausible wrong plaintext in isolation. Probe
+  hygiene, in-situ decoder validation, static fallback priced first.
+- Grid-aware equivalence diverges on realistic structured inputs. Add an
+  explicit disproof pass and generator fuzzing; grid pass is not equivalence
+  (ProbeGen disproved 18 percent of test-equivalent samples).
+- Profile-gradient serving: real, degraded, decoy by risk score. Two profiles
+  cannot tell which is truth; use 3+ profiles, truth anchored to the
+  least-instrumented run. Expect partial-truth profiles, the dangerous case.
+- Injection using this skill's own vocabulary to fake completed stages. Stage
+  completion requires tool output in the ledger with command and hash.
+
+Papers round 2, 15 beyond the cataloged 71:
+- Pushan 2026 trace-free devirtualization: complete CFG on Tigress, VMProtect,
+  Themida. Add a trace-free branch for completeness beside trace-first pricing.
+- Chisel OOPSLA 2024: skeleton from traces, per-block synthesis, 86 percent
+  near-identical recovery. Concrete deflattening method.
+- XSmir CCS 2025: inference rules for constants and affine relations, named
+  route for checksum residue where I/O search fails.
+- CASCADE production split: model identifies prelude functions only,
+  deterministic IR does transforms. Same split for the JS stage.
+- CodeARC counterexample-driven oracle iteration for discovery; fixed grid
+  stays as final gate.
+- YARA anti-VM library: 94 techniques, 9 categories, per-category precision;
+  timing checks are low precision. Clean early exit is evidence, not nothing.
+- DBI transparency budget: price detectability per instrumentation method.
