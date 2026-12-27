@@ -1,0 +1,7 @@
+name: stormbreaker
+title: Stormbreaker
+description: Use when reverse engineering or auditing an authorized artifact protected by obfuscation, packing, virtualization or anti-LLM decoy layers such as BLA, so real logic is recovered by execution, coverage, sink slicing and decoder oracles instead of reading decoys.
+category: Work and knowledge
+include_in_prompt: true
+skill_improvement:
+  managed: true

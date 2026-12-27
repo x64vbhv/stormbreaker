@@ -36,7 +36,7 @@ directory:
 
 ```bash
 git clone https://github.com/x64vbhv/stormbreaker
-cp -r stormbreaker/skill ~/.your-agent/skills/stormbreaker
+cp -r stormbreaker ~/.your-agent/skills/stormbreaker
 ```
 
 Then prompt your agent:
@@ -112,11 +112,9 @@ format has its own playbook in the skill.
 
 ## Repository layout
 
-- `skill/` the skill itself: `SKILL.md`, `references/`, `scripts/`
-- `CATALOG.md` research catalog summary
-- `FAILURES.md` testing failures and their fixes, kept public on purpose
-- `REPORT-*.md` brutal testing reports with numbers
-- `CHANGELOG.md` dated change log
+- `SKILL.md` the skill playbook
+- `references/` research catalogs the skill draws on
+- `scripts/` coverage summarizer
 
 ## FAQ
 
@@ -129,7 +127,7 @@ equivalence usually answer the real question; full lifting is the last resort,
 with handler coverage reported.
 
 **Why publish failures?** Because a counter-skill that hides its failures is
-marketing. Every failure here has a fix folded back into the skill.
+marketing. Every failure found in testing has a fix folded back into the skill.
 
 ## Contributing
 
