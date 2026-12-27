@@ -1,0 +1,15 @@
+name: Failure report
+description: Stormbreaker broke on an artifact class
+labels: [failure]
+body:
+  - type: input
+    id: artifact
+    attributes: {label: Artifact class, placeholder: "javascript-obfuscator high, PyArmor, VMProtect..."}
+    validations: {required: true}
+  - type: textarea
+    id: steps
+    attributes: {label: What happened, description: Steps, where the method broke, correct recovery if known}
+    validations: {required: true}
+  - type: textarea
+    id: evidence
+    attributes: {label: Evidence, description: Differential results, negative control, measured time and size. No third-party secrets or protected artifacts}

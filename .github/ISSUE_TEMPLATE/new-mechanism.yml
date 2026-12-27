@@ -1,0 +1,12 @@
+name: New protection mechanism
+description: A shield or primitive Stormbreaker does not cover yet
+labels: [mechanism]
+body:
+  - type: input
+    id: tool
+    attributes: {label: Tool or mechanism}
+    validations: {required: true}
+  - type: textarea
+    id: detail
+    attributes: {label: How it protects, description: Primitive it maps to, sample evidence, verified or claim}
+    validations: {required: true}

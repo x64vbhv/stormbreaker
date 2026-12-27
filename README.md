@@ -41,12 +41,23 @@ not recover and why.
 ```
 
 <details>
-<summary>Manual install</summary>
+<summary>Manual install for every agent</summary>
+
+One command installs Stormbreaker into every agent skills directory that
+exists on your machine, and creates the common ones:
 
 ```bash
-git clone https://github.com/x64vbhv/stormbreaker
-cp -r stormbreaker ~/.your-agent/skills/stormbreaker
+git clone https://github.com/x64vbhv/stormbreaker /tmp/stormbreaker
+for d in ~/.claude/skills ~/.codex/skills ~/.cursor/skills ~/.config/opencode/skills ~/.agents/skills; do
+  mkdir -p "$d/stormbreaker"
+  cp /tmp/stormbreaker/SKILL.md /tmp/stormbreaker/skill.yaml "$d/stormbreaker/"
+  cp -r /tmp/stormbreaker/references /tmp/stormbreaker/scripts "$d/stormbreaker/"
+done
+echo "Stormbreaker installed for Muse, Codex, Cursor, OpenCode, and agents"
 ```
+
+Project-local instead of global: copy `SKILL.md` into your repo at
+`.claude/skills/stormbreaker/SKILL.md` or `.agents/skills/stormbreaker/SKILL.md`.
 
 </details>
 
@@ -94,6 +105,28 @@ catalog chases them, and the loop is research, test, update, repeat.
 
 Any agent that reads `SKILL.md`: Muse, Codex, Cursor, and skills.sh
 compatible agents. One install command, no runtime dependency.
+
+
+## Evidence: with vs without
+
+Fresh own sample, pricing plus checksum, javascript-obfuscator high:
+1,806 B to 28,136 B, one line. Two independent agent attempts, same model,
+neither saw the original or grader. Held-out grading on 1,200 cases.
+
+![Without Stormbreaker: 491/1200, strings guessed wrong, no self-proof](assets/evidence-without.png)
+
+![With Stormbreaker: 1200/1200, all exact via decoder oracle, self-proof 32930/32930](assets/evidence-with.png)
+
+| Measure | Without skill | With Stormbreaker |
+|---|---|---|
+| Held-out grade | 491/1200 = 40.92% | **1200/1200 = 100%** |
+| String keys and errors | guessed wrong | all exact via decoder oracle |
+| Self-proof | none | 32,930/32,930 vs protected |
+| Elapsed | 38 s, stuck, stopped early | 182 s |
+
+Honest caveat: the naive attempt was faster. The skill won on completeness
+and proof, not speed, and skill-read overhead outweighs text saving on one
+small artifact. One-constant mutant grades 960/1200, so the grader can fail.
 
 ## Benchmarks
 
