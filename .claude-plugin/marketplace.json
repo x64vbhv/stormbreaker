@@ -1,0 +1,5 @@
+{
+  "name": "stormbreaker",
+  "owner": { "name": "Stormbreaker contributors" },
+  "plugins": [{ "name": "stormbreaker", "source": "./", "description": "Evidence-backed anti-obfuscation agent skill. Authorized artifacts only." }]
+}

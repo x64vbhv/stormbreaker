@@ -33,7 +33,7 @@ are not our scores.
 
 ## Open failures
 
-- AgentRE-Bench full-agent gap, technique vocabulary mismatch.
+- AgentRE-Bench bonus dropper 0.1417, blind score unproven.
 - PyArmor bytecode internals, non-linear checksum synthesis.
 - js-confuser inner readability, server-relocated logic.
 
@@ -44,3 +44,11 @@ are not our scores.
   non-linear checksum, stateful decoder poisoning, profile-gradient vote,
   sanitizer delayed divergence, probe-budget decoy, t-way narrow rule.
 - 12 new papers, 18 protection plus 11 opposing RE skills/tools found.
+
+## Absorb-best loop, 28 Dec 2026
+| Test | Result |
+|---|---|
+| SQLite trap recovery | exact, differential 600/600, mutant 0/600 |
+| Firmware inflated header | 4 GB declared vs 13 KB actual rejected, config exact |
+| Sealed decrypt-at-call oracle | rate exact, differential 500/500 |
+| install.sh every-agent | 5/5 directories, verified in clean HOME |

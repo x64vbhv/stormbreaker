@@ -1,0 +1,6 @@
+{
+  "name": "stormbreaker",
+  "description": "Recover real logic from protected artifacts you own or are authorized to test, by execution, coverage, sink slicing, decoder oracles, and differential proof.",
+  "license": "MIT",
+  "keywords": ["reverse-engineering", "deobfuscation", "agent-skill", "security"]
+}

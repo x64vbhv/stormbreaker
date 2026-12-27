@@ -670,3 +670,33 @@ pre-pass 0.5728/1.0, BLA showcase 16/16. Not runnable honestly: SRE-Bench
 private, Tigress artifacts unpublished, malware and live-server benchmarks
 never locally. Next runnable: CREBench, DecBench sample, JsDeObsBench
 official evaluator, AgentRE PE plus vocabulary mapping, CombiBench benign.
+
+## Absorb-best loop, 28 Dec 2026: BLA and REA lines
+
+Format breadth absorbed from BLA (26 shields) and REA (firmware, packaged,
+captures), each with a stop condition:
+- **DEX/Android bytecode:** string decryptor oracles and method tracing first;
+  renamed classes recovered by sink structure, never name plausibility.
+- **SQLite/database:** read-only bounded queries, schema sizes before content,
+  small tables first, endless views and virtual tables are tarpits. Measured:
+  decoy 5,000-row table plus cross-join view skipped, real constants exact,
+  differential 600/600, mutant 0/600.
+- **Firmware/embedded:** validate every header size against actual file size,
+  carve sections by magic and entropy, inflated size fields are budget tricks.
+  Measured: declared 4 GB vs actual 13 KB rejected, config section exact.
+- **Packaged apps/installers:** unpack in sandbox, inventory before reading,
+  nested archives past sane depth are chaff, analyze the executed payload.
+- **Network captures/protocol:** flows are behavior evidence; reconstruct the
+  state machine from request/response pairs, never trust embedded labels.
+- **Archives/containers:** streaming readers, declared counts untrusted,
+  decompression bombs bounded by output caps.
+
+Hardening counters absorbed from BLA self-seal/reachable poison and VeilCC
+sealed functions:
+- Sealed decrypt-at-call with scrub: capture at the call boundary or price
+  the function as an oracle; the key never needs recovery. Measured: oracle
+  rate exact, differential 500/500.
+- Reachable poison: proof means feeds a sink, execution alone proves nothing.
+- Redteam self-check: run your own decoy sample through the method before
+  claiming a counter works; a counter that only beats known signatures dies
+  on rotation, behavior fingerprints transfer.

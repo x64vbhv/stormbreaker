@@ -56,6 +56,8 @@ done
 echo "Stormbreaker installed for Muse, Codex, Cursor, OpenCode, and agents"
 ```
 
+Or run `./install.sh` from a clone, same result, tested.
+
 Project-local instead of global: copy `SKILL.md` into your repo at
 `.claude/skills/stormbreaker/SKILL.md` or `.agents/skills/stormbreaker/SKILL.md`.
 
@@ -83,7 +85,7 @@ Named cases from brutal testing on our own samples, differential-graded:
 | | |
 |---|---|
 | **15 mechanism primitives** | Every protection tool maps to one of fifteen primitives, each with a counter and a stop condition. |
-| **11 format playbooks** | JS/TS/Electron, WASM, Python, Android, iOS, Java/Kotlin, .NET, Go/Rust, Flutter/React Native, native, model files. |
+| **17 format playbooks** | JS/TS/Electron, WASM, Python, Android/DEX, iOS, Java/Kotlin, .NET, Go/Rust, Flutter/React Native, native, model files, SQLite, firmware, packaged apps, captures, archives. |
 | **158 cataloged tools and skills** | Defensive shields, opposing RE skills, web and native protectors, each verified or labeled claim. See `references/`. |
 | **86 papers absorbed** | Classic deobfuscation plus LLM-era evidence, each turned into a decision rule. |
 | **Measured benchmarks** | Differential grading and negative controls on every run. Paper ceilings labeled, never claimed. |
