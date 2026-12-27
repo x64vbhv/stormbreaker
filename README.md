@@ -124,6 +124,40 @@ neither saw the original or grader. Held-out grading on 1,200 cases.
 | Self-proof | none | 32,930/32,930 vs protected |
 | Elapsed | 38 s, stuck, stopped early | 182 s |
 
+
+What the agent actually faces, first 500 bytes of the protected artifact:
+
+```js
+const _0x1d36fd=_0x1752;(function(_0x391566,_0x5d7311){const _0x3298d4=_0x1752,
+_0x1096f5=_0x391566();while(!![]){try{const _0x54b29b=parseInt(_0x3298d4(0x11c,
+'aHsC'))/(-0x8b*-0x20+-0xda0+-0x3bf*0x1)+parseInt(_0x3298d4(0xc8,'5&BE'))/...
+// 28,136 bytes, one line, RC4 strings, control-flow flattening, dead code
+```
+
+What Stormbreaker recovered, graded 1200/1200 held-out:
+
+```js
+const BASE = { starter: 41.37, growth: 118.73, scale: 347.19 };
+const REGION = { us: 1.27, eu: 1.14, in: 0.83, apac: 0.96 };
+const COUPON = { NONE: 0, LAUNCH13: 0.13, LOYAL8: 0.08, PARTNER27: 0.27 };
+const TAX_FACTOR = 1.176;
+const DISCOUNT_CAP = 0.41;
+
+function quote(input) {
+  const { tier, seats, months, region, coupon } = input ?? {};
+  if (!has(BASE, tier)) throw new Error('bad tier');
+  // ... validation for seats, months, region, coupon
+  const seatDiscount = seats >= 100 ? 0.18 : seats >= 25 ? 0.11 : seats >= 10 ? 0.05 : 0;
+  const monthDiscount = months >= 24 ? 0.16 : months >= 12 ? 0.09 : months >= 6 ? 0.04 : 0;
+  const discountRate = Math.round(Math.min(DISCOUNT_CAP,
+    seatDiscount + monthDiscount + COUPON[coupon]) * 100) / 100;
+  const total = Math.round(BASE[tier] * seats * months * REGION[region]
+    * (1 - discountRate) * TAX_FACTOR * 100) / 100;
+  const checksum = (Math.round(total * 100) * 31 + seats * 17 + months * 101 + 57) % 997;
+  return { total, discountRate, checksum };
+}
+```
+
 Honest caveat: the naive attempt was faster. The skill won on completeness
 and proof, not speed, and skill-read overhead outweighs text saving on one
 small artifact. One-constant mutant grades 960/1200, so the grader can fail.

@@ -1,0 +1,7 @@
+{
+  "name": "stormbreaker",
+  "description": "Recover real logic from obfuscated, packed, virtualized, or anti-LLM-protected artifacts you own or are authorized to test, by execution, coverage, sink-backward slicing, decoder oracles, and differential proof.",
+  "author": { "name": "Stormbreaker contributors" },
+  "license": "MIT",
+  "keywords": ["reverse-engineering", "deobfuscation", "anti-obfuscation", "agent-skill", "security"]
+}

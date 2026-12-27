@@ -1,6 +1,12 @@
 # Changelog
-## 28 Dec 2026
-- Initial skill: 15 primitives, format playbooks, paper-backed rules
-- Brutal testing track C native complete, failures logged in FAILURES.md
-- Fixes folded in: signature vectors, artifact string verification,
-  unpack-first, strace pre-pass, negative-control grading
+
+Date-based until a stable release is declared. No version numbers yet.
+
+## 2026-12-28
+- Skill published: 15 mechanism primitives, 11 format playbooks, symptom
+  routing, budgets, defensive-POV hardening, executable pipeline upgrades.
+- Benchmarks: JsDeObsBench hardest AST gate, real-time fresh sample,
+  BLA bankrupt JS/Python/WASM, native stripped and UPX, state machine grid,
+  VM fake dispatcher, with-vs-without A/B evidence.
+- README: hero, evidence cards, code before/after, benchmark chart,
+  manual install for every agent.
