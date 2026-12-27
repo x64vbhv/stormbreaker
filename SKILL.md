@@ -410,3 +410,36 @@ Epistemology, core rule:
 Differentiation rule:
 - A counter-skill already exists. Stormbreaker earns its place through
   measured multi-format brutal testing with recorded failures, not claims.
+
+## Sandbox benchmark lessons, 28 Dec 2026
+
+JsDeObsBench hardest configs, sandboxed: webcrack AST pipeline matched
+original behavior 240/240 graded runs on each of two configurations, median
+deobfuscated size 1.24-1.40x original. AST-first with execution gate is
+validated on real benchmark data. Limit: generic stdin inputs weaken the
+gate, negative control matched 21/30 shuffled pairings; problem-specific
+test cases remain the stronger standard. No leaderboard score claimed,
+official evaluator not run.
+
+AgentRE-Bench, deterministic pre-pass only, zero model reasoning: main score
+0.5728/1.0 across 12 ELF levels, bonus level 0. C2 IP:port exact on 7/12
+from sockaddr immediates. Failures: direct-syscall and runtime-decrypt C2
+missed, RC4 table not recovered, technique-vocabulary mismatch penalties on
+8/13 levels. Lessons: pre-pass alone gets over half; vocabulary mapping to
+the grader's technique taxonomy is free score; runtime-decrypt and
+direct-syscall samples need dynamic witness, not static extraction. Best
+published full-agent mean 87.37/100 is the gap to close, stated plainly.
+
+## Real-time test lessons, fresh sample, 28 Dec 2026
+
+- Oracle probing is the cheapest recovery route: all plan bases, caps and
+  quotas recovered in 0.91 s including 10,000 checksum probes against BLA
+  bankrupt at 118.4x blowup. Coverage witness: 33 of 176 functions executed.
+- Floats leak plaintext under BLA, javascript-obfuscator and js-confuser
+  alike, even at 1,392x blowup. Per-literal-type grep keeps paying.
+- Debug protection hangs CLI and coverage profiles alike; in-process
+  forced-exit is the working route. Breaks, does not protect, confirmed twice.
+- js-confuser defeats webcrack and coverage witness; PyArmor hides best with
+  zero leaks. Both yield logic to probing, checksum internals stay partial at
+  about 1/95 valid-code density. Runtime snapshot remains the untested step.
+- Token discipline held: a 2.88 MB artifact was never read raw.
