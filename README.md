@@ -1,12 +1,21 @@
-<div align="center">
+![Stormbreaker](assets/hero.png)
 
-<img alt="Stormbreaker blue lightning bolt logo" src="assets/logo.svg" width="110">
+# Stormbreaker
 
-# STORMBREAKER
+### Execute. Slice. Prove. Recover real logic from protected code without reading the decoys.
 
-**Execute. Slice. Test.**
+An anti-obfuscation agent skill. Protection tools now blind AI
+reverse-engineering agents with decoy functions, honey source maps, giant
+identifiers, token-budget tar pits, and prompt bait. Stormbreaker executes
+first, measures coverage, slices backwards from sinks, treats decoders as
+oracles, and tests reconstructions with differential tests.
 
-</div>
+![GitHub stars](https://img.shields.io/github/stars/x64vbhv/stormbreaker)
+![License](https://img.shields.io/github/license/x64vbhv/stormbreaker)
+
+Quick Start · Showcases · Benchmarks · How It Works · Evidence and Limits · FAQ
+
+---
 
 > [!WARNING]
 > **Authorized use only.** Artifacts you own or are authorized to test: your
