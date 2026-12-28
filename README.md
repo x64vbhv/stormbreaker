@@ -256,6 +256,12 @@ Known comparable skills and tools are tracked in
 
 ## Format coverage
 
+<div align="center">
+
+<img alt="JavaScript, TypeScript, Python, Java, Kotlin, .NET, Go, Rust, Swift, and Android" src="https://skillicons.dev/icons?i=js,ts,py,java,kotlin,dotnet,go,rust,swift,android&theme=dark">
+
+</div>
+
 Main playbooks: JS/TS and Electron, WASM, Python, Android, iOS,
 Java/Kotlin, .NET, Go/Rust, Flutter and React Native, native binaries,
 model and database files. Additional format notes: DEX, SQLite, firmware,
