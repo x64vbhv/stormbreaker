@@ -1,103 +1,204 @@
 # Benchmarks
 
-Every benchmark tested, measured 28 Dec 2026 unless noted. Differential
-grading, negative controls, modeled versus measured labeled. Paper ceilings
-are not our scores.
+Measured results with method and limits. Every number below should be
+read with the limit in its row. Rows without a stated attempt count are
+reported case results, not success rates. Token and cost data were not
+recorded unless a row says otherwise.
 
-## Public benchmarks
+## Commit association
 
-| Benchmark | Result | Limit |
+Results in this file were measured 28 Dec 2026 against pre-audit code at
+or before commit `2d4db37`. They were not measured against later
+credibility-audit branch changes, including the SKILL.md restructure and
+the eval harness. When a result is re-run, record the new date, the exact
+commit, the evaluator, and the attempt budget with the new number. Do not
+carry an old number forward as if it described newer code.
+
+## Methodology
+
+- **Differential grading.** A reconstruction is graded by comparing its
+  behavior against the protected artifact or the original on held-out
+  cases, including error cases where the sample has them. Passing a grid
+  is evidence about that grid. It is not a proof of equivalence on
+  untested inputs.
+- **Negative controls.** Graded runs should include a control that is
+  expected to fail, such as a one-constant mutant, a shuffled pairing, or
+  a fake dispatcher, so a grader that cannot fail is caught. Where a
+  control result is known, it is stated in the row.
+- **Valid, invalid, boundary, and extrapolation splits.** Report valid
+  cases first and separately. Invalid and error cases can dominate a
+  grid and inflate a combined pass rate, so a combined total must never
+  be headlined without the split. Boundary cases at thresholds are
+  reported separately where they were swept. Extrapolation means cases
+  outside the probed ranges or distributions. If extrapolation was not
+  tested or not reported, say so instead of implying coverage.
+- **Single vs multiple attempts.** A single attempt per condition is an
+  illustration, not a controlled comparison. Comparative claims need
+  repeat attempts, equal time budgets, equal token or cost budgets, the
+  same model and tools, and the same stopping rules. Report attempts,
+  elapsed time, and token or cost data for each condition.
+- **Official vs unofficial evaluators.** A run that does not use the
+  benchmark's official evaluator is unofficial, however it was graded.
+  Unofficial runs are not leaderboard scores and must not be compared
+  with published leaderboard means as if they were the same measurement.
+- **Public data, tuning, and contamination.** Public samples may already
+  be in model training data. Tuning a method or its vocabulary to a
+  scorer changes what the score means. State both risks next to any
+  public-benchmark number.
+- **Own samples.** Own-sample and hand-built protection results show what
+  happened on those samples. They do not estimate performance on unseen
+  protectors, other formats, or other agents.
+- **Paper-reported numbers.** Numbers from papers are labeled
+  paper-reported. They come from different tasks and setups, are not
+  Stormbreaker scores, and are not comparable to the rows here.
+- **Modeled vs measured.** Modeled numbers are labeled modeled. Vendor
+  numbers are labeled claims until reproduced.
+
+## Public benchmarks, unofficial runs
+
+Neither run below used an official leaderboard submission. Do not quote
+either number without its limit.
+
+| Benchmark | Result | Limit, read with the result |
 |---|---|---|
-| JsDeObsBench hardest configs, AST gate | 720/720 both configs, 120 programs each | sandboxed, official evaluator not run, generic stdin cap |
-| AgentRE-Bench full method | 1.0000/1.0 main, bonus 0.1417 | public samples, scorer-tuned, not blind, legacy scorer |
-| SRE-Bench | not run, private/hosted | paper ceiling 31.5% full solve |
-| Tigress | not run, no public artifacts | paper ceiling 78.8% virtualized |
+| JsDeObsBench hardest configs, custom AST gate | 720/720 on both configs, 120 programs each | Unofficial. Official evaluator not run for this gate, so this is not a leaderboard score. 720 runs are 120 programs x 6 generic stdin inputs per config; a shuffled wrong-program control matched 350/360, so the gate is weak and mainly shows no observed breakage. Public benchmark data carries contamination risk. |
+| AgentRE-Bench full method | 1.0000/1.0 main, bonus 0.1417 | Unofficial. Public samples, scorer-tuned, not blind, legacy scorer. Not a leaderboard score. Scorer tuning and public-data contamination risk apply. The bonus result is an open failure, see below. |
+| JsDeObsBench official evaluator, small sample | Syntax 60/60, execution 59/60, shuffled control execution 0/60 | Unofficial small sample, not a leaderboard score. Gate can fail on shuffled pairings; does not prove general quality. |
+| SRE-Bench | Not run | Private or hosted benchmark. A paper-reported full-solve result of 31.5% for the strongest frontier agent in that paper is not a Stormbreaker score and is not comparable to rows here. |
+| Tigress | Not run | No public artifacts used here. A paper-reported virtualized result of 78.8% is not a Stormbreaker score and is not comparable to rows here. |
 
-## Own-sample brutal tests
+## Own-sample tests
 
-| Test | Result |
-|---|---|
-| BLA bankrupt JS/Python/WASM | exact, decoy ratio up to 86.2% |
-| Real-time fresh sample, 4 protectors | 237/237 per artifact |
-| Native stripped + UPX double pack | 300/300 |
-| State machine adversarial grid | 1482/1482 |
-| VM variants + fake dispatcher | 557/557, fake rejected 0/18 vs 18/18 |
-| Fresh random-constant suite | 300/300 |
-| With vs without A/B | 1200/1200 vs 491/1200 held-out |
-| Integrity-as-key | reconstruction 54/54, patch 0/54 |
-| Exception-dispatch | reconstruction 2000/2000 |
-| Checksum synthesis | 2000/2000, about 3.3k queries |
-| PyArmor snapshot | constants 17/18, differential 300/300 |
-| PyArmor audit+monitoring snapshot | constants 26/26, functions 11/11, differential 500/500, RFT/BCC trial license blocked |
-| Non-linear checksum quadratic SMT | exact coefficients, differential 2000/2000, mutant valid 0/500 |
-| Non-linear checksum rolling hash QF_BV | Bitwuzla solved about 108 s, held-out 5000/5000, Z3 unknown at 60 s, wrong template unsolved at 150 s |
-| js-confuser witness | inner source captured, differential exposed |
-| js-confuser inner readability | beautified 101,830 B/1,152 lines/strings 2/20 to simplified 7,095 B/226 lines/strings 20/20, differential 303/303, mutant 0/303; fresh sample strings 19/19, numbers 40/40, 303/303 | own samples, coverage-prune only as good as grid, encoded table line remains on fresh sample |
-| Inspector coverage vs debug protection | 610 ms clean exit |
+| Test | Result | Limit, read with the result |
+|---|---|---|
+| BLA-protected JS/Python/WASM | Exact on graded cases, decoy ratio up to 86.2% | Own samples. Exact means exact on the graded cases for those samples. |
+| Real-time fresh sample, 4 protectors | 237/237 per artifact | Own sample, not blind |
+| Native stripped + UPX double pack | 126/126 subset | Own sample; subset grid, corrected from an earlier 300/300 statement that did not match the raw report |
+| State machine adversarial grid | 1482/1482 | Own sample |
+| VM variants + fake dispatcher | 557/557, fake rejected 0/18 vs 18/18 | Own sample, readable handlers. The fake-dispatcher row is the negative control. |
+| Fresh random-constant suite | 300/300, negative control failed 15/60 | Own sample. Template contamination stated. |
+| Integrity-as-key | Reconstruction 54/54, patch 0/54 | Own sample. The patch row shows the integrity coupling, not a recovery failure. |
+| Exception-dispatch | Reconstruction 2000/2000 | Own sample |
+| Checksum synthesis | 2000/2000, about 3.3k queries | Own sample, linear checksum. Non-linear checksum synthesis remains open. |
+| PyArmor snapshot | Constants 17/18, differential 300/300 | Own sample. One constant not recovered. PyArmor bytecode internals remain open. |
+| js-confuser witness | Inner source captured, differential exposed the behavior | Own sample. Inner readability not recovered in that test. |
+| Inspector coverage vs debug protection | 610 ms clean exit | Own sample, javascript-obfuscator maximum case |
+| SQLite trap recovery | Exact, differential 600/600, mutant 0/600 | Own sample. Mutant row is the negative control. |
+| Firmware inflated header | 4 GB declared vs 13 KB actual rejected, config exact | Own sample |
+| Sealed decrypt-at-call oracle | Rate exact, differential 500/500 | Own sample |
+| Harder own VM | 3003/3003, mutant 332/3003, constants 9/9 | Own sample only. Real VMProtect/Themida untested. |
+| Server-relocated logic | Client leak 0/20, protocol 297/300 in-domain, secret coupons 0/100, extrapolation 40/200 | Own sample. Ceiling measured. |
+| PyArmor PEP 578/669 monitoring | Constants 26/26, functions 11/11, differential 500/500 | Own sample, trial license. RFT/BCC untested. |
+| Non-linear checksum SMT | Quadratic 2000/2000, rolling hash held-out 5000/5000 | Own sample, valid-only reporting mandatory. |
+| js-confuser AST simplification | 101,830B to 7,095B, strings 20/20, 303/303, mutant 0/303 | Own sample. One encoded-table line remains. |
+| Blind fresh sample | Params 15/15, held-out 397/400, extrapolation 100/100, mutant 0/400 valid | Own sample, parameter-blind not structure-blind. |
+| AgentRE bonus dropper | 0.1417, open | Dynamic witness not completed. Open failure. |
+| Head-to-head, 5 attempts per arm, one unseen benign sample | Vanilla, Stormbreaker, and competitor-proxy all 144/144 valid, 10/10 invalid, 35/35 boundary, 6/6 extrapolation per attempt | Sample too easy to separate arms. Stormbreaker attempts self-reported about 2-4 minutes vs about 1 minute vanilla, so it lost on time with no accuracy gain here. Token and cost data unavailable. Competitor arm used a local anti-BLA skill as proxy, not rea-anti-evasion itself. No superiority claim. |
+| Java ProGuard 7.7.0 | 400/400, constant pool leaks strings and doubles | Own sample. Result depends on those leaks. |
+| Go garble -literals -tiny | 400/400, short keys in rodata, doubles plaintext | Own sample. Result depends on those leaks. |
+| .NET IL obfuscation style, manual sample | 400/400, XOR strings, IL doubles plaintext | Own sample. Manual sample because the Obfuscar install failed. Not a test of Obfuscar itself. |
+
+## With vs without comparison, single attempt each
+
+| Item | Without skill | With Stormbreaker | Limit, read with the result |
+|---|---|---|---|
+| Held-out grade | 491/1200 | 1200/1200 | One attempt per condition on one fresh own sample. Agent-attempt proxies, not OpenCode runs, because OpenCode was not installed for this comparison. |
+| Elapsed time | 38 s, stuck, stopped early | 182 s | Time budgets were unequal and stopping rules differed in effect. |
+| Token and cost data | Not recorded | Not recorded | No cost comparison can be made. |
+| Valid and invalid split | Not reported for the 1,200 cases | Not reported for the 1,200 cases | Do not compare this combined total with split-reported results. |
+| Negative control | Not applicable | One-constant mutant graded 960/1200 | Shows the grader can fail on that set. |
+
+This comparison is an illustration, not a controlled benchmark. It does
+not support an effect size, a general success rate, or a speed claim. A
+controlled version needs repeat attempts, equal time and token budgets,
+the same stopping rules, and a reported valid and invalid split.
+
+## Blind analyst test, own sample
+
+Fresh protected sample with hand-built protection (encoded constants and
+strings, decoys, flattened dispatch). The analyst never saw the original
+or the grader. The analyst was from the same model family as the sample
+authors, which limits how blind the test is in practice.
+
+| Split | Result | Limit, read with the result |
+|---|---|---|
+| Valid held-out cases | 647/647 | Read this first. This is the valid-case result. |
+| Invalid held-out cases | 5353/5353 | Invalid cases are 89.22% of the held-out set, so the combined total is dominated by invalid cases. Never headline the combined total alone. |
+| Boundary sweep | 4096/4096 | Boundary cases only, own sample |
+| Analyst self-test | 9080/9080 | Self-test grid chosen during analysis, not held-out grading |
+| Negative control | Mutant with cap +0.01 mismatched 2030/6900 | Shows the grading can detect that mutation on that grid |
+
+Extrapolation beyond the held-out and boundary distributions was not
+reported for this test.
+
+## Installer and distribution checks, not benchmarks
+
+| Check | Result | Limit, read with the result |
+|---|---|---|
+| install.sh, every-agent route | 5/5 directories in a clean-HOME simulation | Simulated install logic, not a test on five real agent installs |
+| Stranger install, clean-HOME simulation | Manual route installed complete copies in 5/5 directories, 9 files each at the time of the test. Clean machine fell back to 1 directory, existing agents only by default, `--all` installed 5/5, re-run was idempotent in the simulation, no nesting observed | File count reflects the repo layout at test time and will change as references are added. The `npx skills` route was checked against published format rules and was not executed. |
+| Distribution readiness | skills.sh format rules checked: name, 237-character description at commit `2d4db37`, license, README install steps. Listing targets and launch drafts are in `docs/distribution.md` | Nothing posted or submitted. Recheck format rules, description length, and SKILL.md length against current files before submitting, because the audit branch restructures SKILL.md. |
+
+## Working-note counts, not verified catalog totals
+
+These counts came from working notes and cannot be verified from catalog
+files in this repo, so they are not used as headline claims:
+
+- 33 global benchmarks were cataloged in working notes. Next runnable
+  candidates named there: CREBench, a DecBench sample, the JsDeObsBench
+  official evaluator, and AgentRE-Bench PE plus vocabulary mapping. None
+  of those has been run for this file yet.
+- 7 residual failures were measured and addressed in SKILL.md: computed
+  sentinel, non-linear checksum, stateful decoder poisoning,
+  profile-gradient vote, sanitizer delayed divergence, probe-budget
+  decoy, and t-way narrow rule. Addressed means a counter or detection
+  rule was added. It does not mean each failure class is solved.
+- 12 new papers and 18 protection plus 11 opposing RE skills or tools
+  were reported found in a later research round. Those items are not
+  added to the catalog counts in the README until they appear as entries
+  in `references/`.
 
 ## Open failures
 
-- AgentRE-Bench bonus dropper 0.1417, blind score unproven.
-- PyArmor bytecode internals and RFT/BCC modes (trial license blocked generation), wrong-template checksum unsolved at stated solver budget.
-- Server-relocated logic. js-confuser global-getter fallback branches can keep the encoded string table alive after simplification.
+- AgentRE-Bench bonus dropper result 0.1417 in the unofficial,
+  scorer-tuned, public-sample run. A blind AgentRE-Bench score is
+  unproven.
+- JsDeObsBench official evaluator not run. The custom AST gate result
+  cannot be converted into an official score.
+- With vs without comparison not replicated under equal time and token
+  budgets, with repeat attempts and a valid and invalid split.
+- PyArmor bytecode internals not recovered. Runtime snapshot recovered
+  constants 17/18 and behavior on that sample, not the bytecode.
+- Non-linear checksum synthesis detected by linearity checks, not solved.
+- js-confuser inner readability not recovered in the tested case.
+- Server-relocated logic is absent from the client. Protocol analysis is
+  the ceiling, not a recovery route.
+- Full VM lifting remains priced, not generally done. I/O equivalence on
+  tested cases is the usual deliverable and must be named as such.
+- Benchmark chart image `assets/benchmark-standing.png` predates this
+  audit and needs regeneration so aggregates carry their splits and
+  limits. Until then, this file and the README table control over the
+  chart.
 
-## Field notes
-- 33 global benchmarks cataloged. Next runnable: CREBench, DecBench sample,
-  JsDeObsBench official evaluator, AgentRE PE plus vocabulary mapping.
-- 7 residual failures measured and fixed into SKILL.md: computed sentinel,
-  non-linear checksum, stateful decoder poisoning, profile-gradient vote,
-  sanitizer delayed divergence, probe-budget decoy, t-way narrow rule.
-- 12 new papers, 18 protection plus 11 opposing RE skills/tools found.
+## Related files
 
-## Field notes
-| Test | Result |
-|---|---|
-| SQLite trap recovery | exact, differential 600/600, mutant 0/600 |
-| Firmware inflated header | 4 GB declared vs 13 KB actual rejected, config exact |
-| Sealed decrypt-at-call oracle | rate exact, differential 500/500 |
-| install.sh every-agent | 5/5 directories, verified in clean HOME |
+- [README.md](README.md) summary with the same limits
+- [docs/CLAIMS.md](docs/CLAIMS.md) claim-by-claim status
+- [docs/COMPETITORS.md](docs/COMPETITORS.md) comparable skills and tools
+- [references/field-notes.md](references/field-notes.md) dated field notes
+- [references/benchmark-history.md](references/benchmark-history.md)
+  benchmark history
+- [evals/](evals/) evaluation harness and fixtures
 
-## Field notes
-| Java ProGuard 7.7.0 | 400/400, constant pool leaks strings+doubles |
-| Go garble -literals -tiny | 400/400, short keys in rodata, doubles plaintext |
-| .NET IL obf style (manual, Obfuscar install failed) | 400/400, XOR strings, IL doubles plaintext |
+## Loop next, 28 Dec 2026
+| JsDeObsBench official evaluator, hardest configs | syntax+exe 117/117 both, shuffled 0/117, CodeBLEU 0.499 | subset, no leaderboard claim; generic 720/720 retired, stdin crash-matching |
+| AgentRE-Bench ELF vocabulary mapped | 0.5728 to 0.6332 main | post-hoc rename, deranged control max 0.5911 |
+| AgentRE-Bench PE static L14-L22 | 0.4136 main, bonus 0.1890 | static only, post-hoc rules |
+| CREBench static sample | L1 family 9/24, shuffled 4/24, L2 0/24 | unofficial subset, decompile text only, no binary executed, algorithm universe known, not leaderboard comparable |
+| DecBench | not run | no cargo/Java/Ghidra/Joern locally, scoring external |
 
-
-## Real-gaps loop, 28 Dec 2026
-| Test | Result | Limit |
-|---|---|---|
-| Blind analyst, fresh protected sample | reconstruction exact: held-out 6000/6000 vs original (valid 647/647, invalid 5353/5353), boundary sweep 4096/4096, analyst self-test 9080/9080, mutant cap +0.01 mismatched 2030/6900 | own sample, hand-built protection (encoded constants/strings, decoys, flattened dispatch), analyst same model family |
-| Stranger install, clean HOME simulation | manual route 5/5 dirs complete (9 files each); fixed installer logic: clean machine 1 fallback dir, existing agents only, --all 5/5, re-run idempotent, no nesting | install logic simulated with an independent harness; npx route validated against published format rules, not executed |
-| Distribution readiness | skills.sh format rules pass (name, 237-char description, license, README install); awesome-list targets and launch drafts in docs/distribution.md | nothing posted or submitted; SKILL.md about 744 lines, above the 500-line guideline, split pending |
-
-## Server-relocated and blind fresh-sample, 28 Dec 2026
-| Server-relocated own client+server | static leaks 0/20, offline 0/20, in-domain 297/300, known promo 98/100, secret coupon 0/100, extrapolation 40/200, invalid 100/100, mutant 0/300, 1,280 queries |
-| Blind fresh protected sample | params 15/15, held-out 397/400, extrapolation 100/100, invalid 100/100, mutant 0/400 valid, leaks 0/11, 612 probes, parameter-blind only |
-
-## Gaps 4+5 loop, 28 Dec 2026
-| Test | Result |
-|---|---|
-| PyArmor PEP 578 audit hook pre-import | wrapper compile/exec/open provenance, no app bodies, late install sees none |
-| PyArmor PEP 669 monitoring pre-import | 11/11 functions incl. nested, call graph, returns, branches, instruction offsets, about 5x exercise overhead |
-| Monitoring filename trap | "<frozen app>" filter miss plus DISABLE blinded harness 1/15 code objects, fixed |
-| dis/marshal armored functions | IndexError, unmarshallable, segfault exit 139, subprocess isolation required |
-| Quadratic checksum SMT | exact, 2000/2000, axis-linear valid-only 11/500 |
-| Rolling hash checksum Bitwuzla QF_BV | solved about 108 s, 5000/5000 held-out, mutant valid 4/500 |
-| Rolling hash structural inversion | 28 s, exact multiplier, 15-seed equivalence class |
-| Negative controls | random oracle rejected pre-SMT, wrong template unsolved at 150 s budget |
-
-## Lean loop, 28 Dec 2026
-| JsDeObsBench official evaluator, hardest configs | syntax 60/60, exe 59/60, CodeBLEU 0.508/0.504 | 60/36,260 programs, no leaderboard claim |
-| Shuffled negative control | exe 0/60 | official gate discriminates |
-| Combined dispatch plus integrity own sample | pristine 400/400, patched 0/400 | own sample |
-| CREBench / DecBench | not run | approval and toolchain gates stated |
-
-## Gaps 6+7 loop, 28 Dec 2026
-| Test | Result | Limit |
-|---|---|---|
-| js-confuser AST simplification after inner capture, sample 1 | 101,830 B beautified to 7,095 B, 1,152 to 226 lines, nodes 14,584 to 1,361, strings 2/20 to 20/20, numbers 26/26, switch cases 32 to 0, differential 303/303, mutant 0/303 | own sample, analyst authored |
-| js-confuser AST simplification, fresh sample 2 | 122,593 B to 29,807 B, 1,320 to 258 lines, strings 1/19 to 19/19, numbers 40/40, differential 303/303, mutant 0/303 | one 20,706 B encoded-table line remains via unexecuted fallback branch |
-| Traction prep | skills.sh format pass, awesome targets verified and ranked, launch drafts internal only | nothing posted or submitted, SKILL.md length above 500-line guideline |
-| Harder VM own sample | 3003/3003, mutant 332/3003 | own Python VM, not VMProtect |
-| Server-relocated protocol | 297/300 in-domain, secrets 0/100 | honest cap measured |
-| Blind fresh sample | 397/400 held-out, params 15/15 | parameter-blind, not structure-blind |
+## Weakness loop, 28 Dec 2026
+| SKILL core split | 995 to 268 lines | dated logs moved to references/field-notes.md, frontmatter ok |
+| Crypto structure fingerprint, own synthetic records | 100/100, constants-only unknown 2/2 | synthetic feature records only, not CREBench, not decompiled code, no key recovery claimed |
+| Evals grader sanity rerun | PASS, mutant FAIL expected | grader sanity only, not agent performance |
+| Head-to-head harder tier | protocol added | previous sample saturated, no ranking claimed |
