@@ -10,10 +10,20 @@ identifiers, token-budget tar pits, and prompt bait. Stormbreaker executes
 first, measures coverage, slices backwards from sinks, treats decoders as
 oracles, and tests reconstructions with differential tests.
 
-![GitHub stars](https://img.shields.io/github/stars/x64vbhv/stormbreaker)
-![License](https://img.shields.io/github/license/x64vbhv/stormbreaker)
+<div align="center">
 
-[Quick Start](#quick-start) · [Showcases](#showcases) · [Benchmarks](#benchmarks) · [How It Works](#how-it-works) · [Evidence and Limits](#evidence-and-limits) · [FAQ](#faq)
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=18&duration=2200&pause=900&color=38BDF8&center=true&vCenter=true&width=640&height=30&lines=Execute+first.+Read+what+ran.;Slice+backwards+from+the+sink.;Prove+it+with+differential+tests." alt="Execute first. Read what ran. Slice backwards from the sink. Prove it with differential tests." />
+
+<a href="https://github.com/x64vbhv/stormbreaker/stargazers"><img src="https://custom-icon-badges.demolab.com/github/stars/x64vbhv/stormbreaker?style=for-the-badge&logo=star&logoColor=white&color=2563EB&labelColor=0D1117" alt="GitHub stars" /></a>
+<a href="https://github.com/x64vbhv/stormbreaker/blob/main/LICENSE"><img src="https://custom-icon-badges.demolab.com/github/license/x64vbhv/stormbreaker?style=for-the-badge&logo=law&logoColor=white&color=8B5CF6&labelColor=0D1117" alt="License" /></a>
+<a href="https://github.com/x64vbhv/stormbreaker/commits/main"><img src="https://custom-icon-badges.demolab.com/github/last-commit/x64vbhv/stormbreaker?style=for-the-badge&logo=git-commit&logoColor=white&color=059669&labelColor=0D1117" alt="Last commit" /></a>
+<a href="https://github.com/x64vbhv/stormbreaker/forks"><img src="https://custom-icon-badges.demolab.com/github/forks/x64vbhv/stormbreaker?style=for-the-badge&logo=repo-forked&logoColor=white&color=D97706&labelColor=0D1117" alt="GitHub forks" /></a>
+
+<img src="https://skillicons.dev/icons?i=js,ts,py,wasm,java,kotlin,go,rust,cs,cpp&theme=dark&perline=10" alt="Formats covered: JavaScript, TypeScript, Python, WebAssembly, Java, Kotlin, Go, Rust, C#, C++" height="42" />
+
+**[Quick Start](#quick-start)** &nbsp;·&nbsp; **[Showcases](#showcases)** &nbsp;·&nbsp; **[Benchmarks](#benchmarks)** &nbsp;·&nbsp; **[How It Works](#how-it-works)** &nbsp;·&nbsp; **[Evidence and Limits](#evidence-and-limits)** &nbsp;·&nbsp; **[FAQ](#faq)**
+
+</div>
 
 ---
 
