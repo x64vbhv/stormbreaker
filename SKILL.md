@@ -13,7 +13,7 @@ instead of by reading whatever the protection wants read.
 
 Built 28 Dec 2026 from a public catalog of about 45 BLA-like and opposing agent
 skills, 44 web/WASM/Python protection tools, 69 native/mobile/Java/.NET/Go tools,
-and 71 research papers (38 classic, 33 LLM-era). Full catalogs: `references/research-agent-skills.md`,
+and 72 research papers (38 classic, 34 LLM-era). Full catalogs: `references/research-agent-skills.md`,
 `references/research-web-tools.md`, `references/research-native-mobile-tools.md`.
 Organized by mechanism, never by brand. Brands are combinations of the primitives
 below; new brands do not need a new skill.
@@ -175,6 +175,13 @@ Skipping ahead to decompilation is how protections win.
 - Differential tests against the Stage 0 baseline, including edge and error
   cases. No differential pass, no recovery claim. Protections are designed to
   make guesses feel confident.
+- Fitted constants are equivalence, not literals: on a finite domain an
+  LP/oracle-fitted reconstruction can pass exhaustive differential tests with
+  different constants than the original. Label it fitted, report slack, and
+  prefer literal recovery via decoder oracle when extrapolation matters.
+- Decoder caches poison: a mis-transcribed decoder key can cache wrong
+  plaintext for the process. Re-run decoder-oracle work in a fresh process
+  before trusting decoded strings.
 - Report cost honestly: size, functions total versus executed, decoy ratio,
   time and token spend, what remains unverified, which profile produced what.
 
@@ -258,7 +265,10 @@ or the AES S-box; RC4-like evidence is a 256-byte permutation state with
 KSA/PRGA index updates. If witnesses conflict or only constants match,
 report unknown instead of guessing. Key or IV recovery requires a
 separate witness at the key-schedule sink; family identification never
-implies key recovery.
+implies key recovery. A single witness overfires: RC4-like 256 counts also
+appear in AES byte work, so pair table-size evidence with a second witness
+such as low shift density. Rules tuned on a scored subset are post-hoc until
+validated on fresh blinded cases; say so beside the score.
 
 ## References
 

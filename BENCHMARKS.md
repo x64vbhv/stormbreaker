@@ -202,3 +202,10 @@ files in this repo, so they are not used as headline claims:
 | Crypto structure fingerprint, own synthetic records | 100/100, constants-only unknown 2/2 | synthetic feature records only, not CREBench, not decompiled code, no key recovery claimed |
 | Evals grader sanity rerun | PASS, mutant FAIL expected | grader sanity only, not agent performance |
 | Head-to-head harder tier | protocol added | previous sample saturated, no ranking claimed |
+
+## Remaining gaps loop, 28 Dec 2026
+| Harder head-to-head sample1 finite domain, 1 attempt/arm | Vanilla/Stormbreaker/proxy all valid 180/180, invalid 14/14, boundary 12/12, extrapolation 24/24 | Saturated, finite domain exhaustive probing; proxy is local anti-BLA skill not rea-anti-evasion; self-reported times 3-6 min, no token/cost, no ranking claim |
+| Harder head-to-head sample2 hash-gate continuous, 1 attempt/arm | All arms valid 300/300, invalid 13/13, boundary 12/12, extrapolation 60/60 | Saturated via decoder oracle; Stormbreaker fastest self-reported ~90s vs vanilla ~3min proxy ~2min, 1 attempt only, no superiority claim; next tier needs stateful/anti-hook/VM |
+| CREBench structure rules retest, same 24 subset | L1 15/24 (was 9/24), AES 6/6, RC4 6/6, DES 3/6, Speck 0/6, shuffled 4/24, L2 key 0/24 | Post-hoc tuning on same subset, not fresh blinded, unofficial, no leaderboard comparison; key recovery unclaimed |
+| Real VMProtect/Themida/DexGuard | Not run | No legitimate downloadable sample found; paid Windows/quote-only trial; own VM substitute only |
+| AgentRE bonus | 0.1417 open | Blocked, not routed around |
