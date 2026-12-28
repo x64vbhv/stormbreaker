@@ -32,13 +32,14 @@ are not our scores.
 | Non-linear checksum quadratic SMT | exact coefficients, differential 2000/2000, mutant valid 0/500 |
 | Non-linear checksum rolling hash QF_BV | Bitwuzla solved about 108 s, held-out 5000/5000, Z3 unknown at 60 s, wrong template unsolved at 150 s |
 | js-confuser witness | inner source captured, differential exposed |
+| js-confuser inner readability | beautified 101,830 B/1,152 lines/strings 2/20 to simplified 7,095 B/226 lines/strings 20/20, differential 303/303, mutant 0/303; fresh sample strings 19/19, numbers 40/40, 303/303 | own samples, coverage-prune only as good as grid, encoded table line remains on fresh sample |
 | Inspector coverage vs debug protection | 610 ms clean exit |
 
 ## Open failures
 
 - AgentRE-Bench bonus dropper 0.1417, blind score unproven.
 - PyArmor bytecode internals and RFT/BCC modes (trial license blocked generation), wrong-template checksum unsolved at stated solver budget.
-- js-confuser inner readability, server-relocated logic.
+- Server-relocated logic. js-confuser global-getter fallback branches can keep the encoded string table alive after simplification.
 
 ## Field notes
 - 33 global benchmarks cataloged. Next runnable: CREBench, DecBench sample,
@@ -90,3 +91,13 @@ are not our scores.
 | Shuffled negative control | exe 0/60 | official gate discriminates |
 | Combined dispatch plus integrity own sample | pristine 400/400, patched 0/400 | own sample |
 | CREBench / DecBench | not run | approval and toolchain gates stated |
+
+## Gaps 6+7 loop, 28 Dec 2026
+| Test | Result | Limit |
+|---|---|---|
+| js-confuser AST simplification after inner capture, sample 1 | 101,830 B beautified to 7,095 B, 1,152 to 226 lines, nodes 14,584 to 1,361, strings 2/20 to 20/20, numbers 26/26, switch cases 32 to 0, differential 303/303, mutant 0/303 | own sample, analyst authored |
+| js-confuser AST simplification, fresh sample 2 | 122,593 B to 29,807 B, 1,320 to 258 lines, strings 1/19 to 19/19, numbers 40/40, differential 303/303, mutant 0/303 | one 20,706 B encoded-table line remains via unexecuted fallback branch |
+| Traction prep | skills.sh format pass, awesome targets verified and ranked, launch drafts internal only | nothing posted or submitted, SKILL.md length above 500-line guideline |
+| Harder VM own sample | 3003/3003, mutant 332/3003 | own Python VM, not VMProtect |
+| Server-relocated protocol | 297/300 in-domain, secrets 0/100 | honest cap measured |
+| Blind fresh sample | 397/400 held-out, params 15/15 | parameter-blind, not structure-blind |

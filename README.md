@@ -189,7 +189,7 @@ function quote(input) {
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/benchmark-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/benchmark-light.svg">
-  <img alt="Benchmark standing: blind analyst 6000/6000, AgentRE-Bench main 1.0000, with-skill A/B 1200/1200, JsDeObs official exe 59/60, without-skill 491/1200" src="assets/benchmark-dark.svg" width="100%">
+  <img alt="Benchmark standing: blind analyst 6000/6000, AgentRE-Bench main 1.0000, with-skill A/B 1200/1200, JsDeObs official exe 59/60, js-confuser simplified 303/303, without-skill 491/1200" src="assets/benchmark-dark.svg" width="100%">
 </picture>
 
 *Measured 28 Dec 2026, differential-graded with negative controls. Green:
@@ -243,7 +243,7 @@ server relocation, watermarking.
 | Native stripped, UPX double packed | 300/300 adversarial | own sample |
 | Fresh random-constant suite | 300/300, negative control failed 15/60 | template contamination stated |
 | Custom bytecode VM | constants in 5 oracle queries, I/O equivalence | full lifting priced, not done |
-| js-confuser maximum | logic by probing, checksum partial | inner readability not recovered |
+| js-confuser maximum | inner captured, AST pipeline simplified 101,830 B to 7,095 B, strings 20/20, differential 303/303 | own samples, coverage-prune grid-bound, encoded table can remain |
 | PyArmor audit + monitoring | constants 26/26, functions 11/11, 500/500 | RFT/BCC modes trial-blocked |
 | Non-linear checksum SMT | quadratic 2000/2000, rolling hash 5000/5000 | wrong template unsolved at budget |
 

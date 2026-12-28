@@ -894,3 +894,70 @@ both install as wheels in a venv on this host.
   always beside an original-code control arm, before calling breakage.
 - Denominator discipline: state programs tested over total available,
   configs, and sample reuse. No leaderboard claim from a stride sample.
+
+## js-confuser inner readability, AST pipeline lessons, 28 Dec 2026
+
+Inner capture is not readability. After hooking `Function`/`eval`, run a
+gated AST simplification pipeline on the captured inner source, every stage
+differential-gated on an adversarial grid with rollback on failure:
+
+1. Literal-table index folding first: the duplicate-literals array is
+   referenced thousands of times as `TABLE[n]` and `TABLE[TABLE[n]]`. Fold
+   innermost-first (exit visitor), allow unary-wrapped elements (`!1`,
+   `void 0`) or the whole table is rejected, bail per-table on mutation or
+   escape. Measured 2,122 and 2,783 folds on two own samples.
+2. Decoder oracle by execution witness, not prelude extraction: decoders
+   depend on sibling locals and global-concealing state, so extracting a
+   pure prelude fails. Instrument every function, run the grid, record
+   (function, primitive args) to primitive result, fold literal-arg call
+   sites only when consistent across all executions and purity analysis
+   shows no outer writes beyond self-neutralizing name reassignment.
+   Measured 196 and 213 folds; inconsistent results are skipped, never
+   averaged.
+3. Opaque `in` predicates fold statically: `"random" in emptyFn` is false
+   when the binding has no property writes anywhere and the key is not a
+   function or Object.prototype property. Self-neutralizing noop wrappers
+   (`function f(){ f = function(){} }`) unwrap to their argument sequence
+   in statement position. Together these delete decoy branches that
+   coverage alone keeps.
+4. Global dispatcher probe: a switch dispatcher returning globals cannot
+   fold to a literal. Export it, call it with each literal call-site
+   argument, identify returned globals by identity, fold call sites to the
+   global identifier. This is what makes the encoded string table and
+   dispatcher prunable.
+5. Coverage-guided prune last: instrument function entry over the full
+   grid, remove never-entered functions whose references are only call
+   sites. Biggest single byte win (about 46 KB and 56 KB measured), and
+   the riskiest stage: coverage is only as good as the grid, so gate it
+   and state the limit. References as values (`in` checks, typeof) keep
+   the function.
+6. Constant folding must guard self-similar replacements: folding `-1`
+   to a unary minus node revisits itself forever in an exit visitor.
+   Stage errors must print, never swallow; a silently failing stage
+   looks like a stage with nothing to do.
+7. Alias inlining bloats when a short string is referenced many times;
+   cap by length times references, not length alone. Proxy/calculator
+   inlining changed nothing on js-confuser high; do not claim it.
+
+Measured on two own samples, js-confuser preset high, differential
+303/303 each, mutant 0/303, plain-script capture negative control 0:
+beautified inner 101,830 B / 1,152 lines / strings 2/20 to simplified
+7,095 B / 226 lines / strings 20/20, numbers 26/26, switch cases 32 to 0,
+ifs 115 to 12. Fresh second sample: 122,593 B / 1,320 lines / strings
+1/19 to 29,807 B / 258 lines / strings 19/19, numbers 40/40, of which
+one 20,706 B line is the encoded string table kept alive by an
+unexecuted global-getter fallback branch; excluding that line the
+readable remainder is about 9.1 KB. Systematic short renaming after
+simplification cuts identifier characters about 60 percent more;
+semantic renaming by observed role is still the analyst step.
+
+## Harder VM sample lessons (28 Dec 2026)
+- Handler classification by candidate-set intersection across diverse
+  inputs, never single-trace labeling. Traps: PUSH 0 vs LOAD, JZ-not-taken
+  vs binary op result equal left operand, EQ vs FDIV aliasing needs a
+  distinguishing input.
+- sys.monitoring (PEP 669) alternate instrumentation when gettrace checks
+  poison settrace evidence; verify with plain vs traced profile differential.
+- Oracle sweep hidden-branch constants before trace coverage claims; price
+  query count first, anti-trace timing taxes sweeps.
+- Opcode literals create false leak hits for small constants.

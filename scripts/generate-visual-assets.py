@@ -45,19 +45,19 @@ w('architecture.svg',f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" he
 <g font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">{boxes}</g>
 <text x="24" y="222" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="16" fill="#8b949e">fail-closed: no differential proof, no done claim</text></svg>''')
 # benchmark chart dark/light
-data=[("Blind analyst held-out",100,"6000/6000","#3fb950"),("AgentRE-Bench main",100,"1.0000/1.0","#3fb950"),("With skill A/B held-out",100,"1200/1200","#58a6ff"),("JsDeObs official exe",98.3,"59/60","#3fb950"),("State machine grid",100,"1482/1482","#58a6ff"),("VM + fake dispatcher",100,"557/557","#58a6ff"),("Without skill A/B",40.9,"491/1200","#f85149")]
+data=[("Blind analyst held-out",100,"6000/6000","#3fb950"),("AgentRE-Bench main",100,"1.0000/1.0","#3fb950"),("With skill A/B held-out",100,"1200/1200","#58a6ff"),("JsDeObs official exe",98.3,"59/60","#3fb950"),("State machine grid",100,"1482/1482","#58a6ff"),("VM + fake dispatcher",100,"557/557","#58a6ff"),("js-confuser simplified",100,"303/303","#58a6ff"),("Without skill A/B",40.9,"491/1200","#f85149")]
 def chart(dark):
     bg="#0d1117" if dark else "#ffffff"; fg="#f0f6fc" if dark else "#0d1117"; mut="#8b949e" if dark else "#57606a"; track="#21262d" if dark else "#eaeef2"
     rows=""
     for i,(label,val,note,c) in enumerate(data):
         y=118+i*64; bw=int(500*val/100)
         rows+=f'<text x="36" y="{y+24}" font-size="20" fill="{fg}">{label}</text><rect x="420" y="{y}" width="500" height="34" rx="9" fill="{track}"/><rect x="420" y="{y}" width="{bw}" height="34" rx="9" fill="{c}"/><text x="940" y="{y+24}" font-size="20" fill="{c}">{note}</text>'
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="620" viewBox="0 0 1120 620" role="img" aria-label="Benchmark standing chart with verified results and limits in BENCHMARKS.md">
-<rect width="1120" height="620" rx="18" fill="{bg}"/>
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="684" viewBox="0 0 1120 684" role="img" aria-label="Benchmark standing chart with verified results and limits in BENCHMARKS.md">
+<rect width="1120" height="684" rx="18" fill="{bg}"/>
 <text x="36" y="54" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="34" font-weight="700" fill="{fg}">Benchmark standing</text>
 <text x="36" y="88" font-size="19" fill="{mut}">measured, differential-graded, negative controls · green public/blind · blue own-sample</text>
 <g font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">{rows}</g>
-<text x="36" y="592" font-size="17" fill="{mut}">Limits per row in BENCHMARKS.md. Paper ceilings are not plotted as scores.</text></svg>'''
+<text x="36" y="656" font-size="17" fill="{mut}">Limits per row in BENCHMARKS.md. Paper ceilings are not plotted as scores.</text></svg>'''
 w('benchmark-dark.svg',chart(True)); w('benchmark-light.svg',chart(False))
 # feature strip
 feats=[("Coverage","#58a6ff"),("Sink slicing","#bc8cff"),("Decoder oracles","#58a6ff"),("VM pricing","#d29922"),("Diff. proof","#3fb950"),("Fail-closed","#f85149")]
