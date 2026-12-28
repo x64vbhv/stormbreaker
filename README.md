@@ -25,6 +25,15 @@ oracles, and tests reconstructions with differential tests.
 
 </div>
 
+> [!TIP]
+> **Find Stormbreaker useful?** Please consider [giving it a star](https://github.com/x64vbhv/stormbreaker) ⭐ — stars are how other agent builders find this project.
+
+<div align="center">
+
+<a href="https://github.com/x64vbhv/stormbreaker"><img src="https://img.shields.io/badge/Star_this_repo-on_GitHub-2563EB?style=for-the-badge&logo=github&logoColor=white&labelColor=0D1117" alt="Star Stormbreaker on GitHub" /></a>
+
+</div>
+
 ---
 
 > [!WARNING]
