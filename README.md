@@ -1,26 +1,10 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
-  <img alt="Stormbreaker: Execute. Slice. Prove. Recover real logic from protected code without reading the decoys" src="assets/hero-dark.svg" width="100%">
-</picture>
+<img alt="Stormbreaker blue lightning bolt logo" src="assets/logo.svg" width="110">
 
-**The anti-obfuscation agent skill.** Protection tools blind AI
-reverse-engineering agents with decoy functions, honey source maps, giant
-identifiers, token-budget tar pits, and prompt bait. Stormbreaker executes
-first, measures coverage, slices backwards from sinks, treats decoders as
-oracles, and proves every reconstruction with differential tests.
+# STORMBREAKER
 
-[![GitHub stars](https://img.shields.io/github/stars/x64vbhv/stormbreaker?style=for-the-badge&color=1f6feb)](https://github.com/x64vbhv/stormbreaker/stargazers)
-[![License](https://img.shields.io/github/license/x64vbhv/stormbreaker?style=for-the-badge&color=8957e5)](LICENSE)
-[![Last commit](https://img.shields.io/github/last-commit/x64vbhv/stormbreaker?style=for-the-badge&color=238636)](https://github.com/x64vbhv/stormbreaker/commits/main)
-
-[Quick Start](#quick-start) · [Demo](#demo) · [Showcases](#showcases) · [Benchmarks](#benchmarks) · [How It Works](#how-it-works) · [Evidence and Limits](#evidence-and-limits) · [FAQ](#faq)
-
-```bash
-npx skills add x64vbhv/stormbreaker
-```
+**Execute. Slice. Test.**
 
 </div>
 
@@ -30,11 +14,9 @@ npx skills add x64vbhv/stormbreaker
 > artifacts, malware in an isolated sandbox. Not for cloning products,
 > bypassing licensing, or extracting other people's secrets.
 
-| Without Stormbreaker | With Stormbreaker |
+| Without a method like this | With Stormbreaker |
 |---|---|
-| Agent reads top to bottom, burns budget on decoys that never run, trusts planted names and comments, reconstructs logic that was never real. | Pre-pass strips bait before reading. Coverage shows what decides. Slicing discards the rest. Reconstruction ships only with differential proof and a negative control. |
-
-<img alt="Features: coverage witness, sink slicing, decoder oracles, VM pricing, differential proof, fail-closed" src="assets/features.svg" width="100%">
+| Agent reads top to bottom, burns budget on decoys that never run, trusts planted names and comments, reconstructs logic that was never real. | Pre-pass strips bait before reading. Coverage shows what executes. Slicing discards the rest. The aim is to ship a reconstruction only with differential tests and a negative control, and to label partial recovery as partial. |
 
 ## Quick start
 
@@ -46,105 +28,123 @@ Then prompt your agent:
 
 ```text
 Use the stormbreaker skill on this artifact I own. Recover the pricing logic,
-prove the reconstruction with differential tests, and report what you could
+test the reconstruction with differential tests, and report what you could
 not recover and why.
 ```
 
 <details>
-<summary><strong>Manual install for every agent</strong></summary>
+<summary>Manual install</summary>
 
-Clone and run the installer. It installs into the agent skills directories
-that already exist on your machine (Muse, Codex, Cursor, OpenCode, agents)
-and creates none you do not use:
+Clone and run the installer. By default it installs into the skills
+directories of agents whose config directory already exists on your
+machine (`~/.claude`, `~/.codex`, `~/.cursor`, `~/.config/opencode`,
+`~/.agents`). If none of those exist, it falls back to creating
+`~/.agents/skills/stormbreaker`. It copies `SKILL.md`, `skill.yaml`,
+`references/`, and `scripts/`:
 
 ```bash
 git clone https://github.com/x64vbhv/stormbreaker /tmp/stormbreaker
 cd /tmp/stormbreaker && ./install.sh
 ```
 
-`./install.sh --all` creates and installs into every common agent directory
-instead. Re-running is safe; it overwrites the skill copy.
+`./install.sh --all` creates and installs into every one of those agent
+directories instead. Re-running copies over same-name files in the skill
+copy; it does not delete stale files that are no longer in the repo.
 
 Project-local instead of global: copy the whole skill folder contents
 (`SKILL.md`, `skill.yaml`, `references/`, `scripts/`) into your repo at
 `.claude/skills/stormbreaker/` or `.agents/skills/stormbreaker/`. Copying
 `SKILL.md` alone leaves the reference catalogs behind.
 
+The manual installer route was tested in a clean-HOME simulation. The
+`npx skills` route follows the published skills.sh format rules and was
+not executed in that simulation. See [BENCHMARKS.md](BENCHMARKS.md).
+
 </details>
-
-## Demo
-
-<img alt="Terminal demonstration: install Stormbreaker, recover pricing logic, prove 1200 of 1200 held-out with a mutant control" src="assets/terminal-demo.svg" width="100%">
-
-*Animated summary of the measured A/B run below. Numbers are from that run,
-not a live recording.*
 
 ## Showcases
 
-Named cases from brutal testing on our own samples, differential-graded:
+Named cases from testing on our own samples. These are individual case
+results, not success rates. Attempt counts and token or cost data were not
+reported for these rows, so do not read them as comparative benchmarks.
 
-| Case | What the protector did | Result |
+| Case | What the protector did | Result, with limit |
 |---|---|---|
-| **WASM balloon** | 552 B to 6.88 MB, 253 exports, 12,024-char names | Exact recovery, aliases grouped by behavior signature |
-| **Coverage poisoning** | 64/64 decoy outputs under instrumentation, self-consistent checksums | Multi-profile differential exposed it |
-| **Debug-protection hang** | javascript-obfuscator maximum never exits, coverage never flushes | Inspector-protocol coverage closed it in 610 ms |
-| **PyArmor snapshot** | Best static hiding tested, zero leaks | Runtime snapshot constants 17/18, differential 300/300 |
-| **Checksum synthesis** | Linear checksum hidden behind encoding | Exact from about 3.3k oracle queries, 2000/2000 |
-| **Blind analyst** | Fresh protected sample, analyst never saw the original | Exact, held-out 6000/6000, boundary 4096/4096 |
+| **WASM balloon** | 552 B to 6.88 MB, 253 exports, 12,024-char names | Exact on the graded cases for that own sample, aliases grouped by behavior signature |
+| **Coverage poisoning** | 64/64 decoy outputs under instrumentation, self-consistent checksums | Multi-profile differential exposed it in that own sample |
+| **Debug-protection hang** | javascript-obfuscator maximum never exits, coverage never flushes | Inspector-protocol coverage closed that case in 610 ms |
+| **PyArmor snapshot** | Strongest static hiding in that own-sample set, no plaintext leaks found in that test | Runtime snapshot constants 17/18, differential 300/300 on that sample |
+| **Checksum synthesis** | Linear checksum hidden behind encoding | Exact on 2000/2000 graded cases for that sample, from about 3.3k oracle queries. Non-linear checksums are not solved by this route |
 
 ## In the box
 
+Counts below were checked against the files in this repo. Catalog rows
+overlap between files and some rows bundle several tools, so there is no
+honest summed total of distinct tools and skills.
+
 | | |
 |---|---|
-| **15 mechanism primitives** | Every protection tool maps to one of fifteen primitives, each with a counter and a stop condition. |
-| **17 format playbooks** | JS/TS/Electron, WASM, Python, Android/DEX, iOS, Java/Kotlin, .NET, Go/Rust, Flutter/React Native, native, model files, SQLite, firmware, packaged apps, captures, archives. |
-| **158 cataloged tools and skills** | Defensive shields, opposing RE skills, web and native protectors, each verified or labeled claim. See `references/`. |
-| **86 papers absorbed** | Classic deobfuscation plus LLM-era evidence, each turned into a decision rule. |
-| **Measured benchmarks** | Differential grading and negative controls on every run. Paper ceilings labeled, never claimed. |
+| **15 mechanism primitives** | Mechanisms encountered so far are grouped into fifteen primitives in `SKILL.md`, each with a counter. A new mechanism may not fit the current grouping. |
+| **11 main format playbooks, plus format notes** | Main playbooks: JS/TS/Electron, WASM, Python, Android, iOS, Java/Kotlin, .NET, Go/Rust, Flutter/React Native, native, model and database files. Additional format notes cover DEX, SQLite, firmware, packaged apps, captures, and archives. Some notes overlap the main playbooks, so they are not counted as separate playbooks. |
+| **Reference catalogs in `references/`** | 34 agent-skill catalog entries (some entries are collections), 46 web protection rows plus 6 counter-tool rows, and 69 native/mobile rows, counted by heading or table row. Inclusion in a catalog is not independent verification of every claim in the entry. See the verification labels in each file. |
+| **72 cataloged papers** | 38 classic and 34 LLM-era paper entries, counted by heading in `references/research-papers-classic.md` and `references/research-papers-llm-era.md`. Selected findings were turned into decision rules. Paper-reported results were not independently reproduced unless a result below says so. |
+| **Measured case results** | Differential grading and negative controls on the graded runs reported here, with limits next to the numbers. Paper-reported numbers are labeled as paper-reported and are not Stormbreaker scores. |
+
+The catalogs are a dated snapshot from 28 Dec 2026. New shields ship
+often and the catalog will lag them. Treat catalog entries as leads to
+verify, not as a complete or current census.
 
 ## Use it when
 
 | Situation | Stormbreaker move |
 |---|---|
-| Your own shipped artifact reads as decoys | Coverage witness, sink slice, differential proof |
+| Your own shipped artifact reads as decoys | Coverage witness, sink slice, differential tests |
 | A protector hangs or poisons analysis | Inspector coverage, in-process route, profile diffing |
-| Constants are encoded or sealed | Decoder oracle, constant folding, checksum synthesis |
-| A VM hides the logic | Oracle pricing first, trace-free lifting branch, I/O equivalence |
+| Constants are encoded or sealed | Decoder oracle, constant folding, checksum synthesis where the checksum is linear |
+| A VM hides the logic | Oracle pricing first, trace-free lifting branch, I/O equivalence, with lifting cost stated |
 | Names lie | Behavior signature vectors, never name plausibility |
 
 ## Works with
 
-Any agent that reads `SKILL.md`. One install command, no runtime dependency.
+Agents that read the `SKILL.md` skill format. The skill text itself has
+no runtime dependency, but analyzing an artifact may still need local
+runtimes and tools for that artifact format.
 
 | Agent | Route |
 |---|---|
-| Muse, Codex, Cursor, OpenCode | `npx skills add x64vbhv/stormbreaker` or `./install.sh` |
-| skills.sh compatible agents | `npx skills add x64vbhv/stormbreaker` |
+| Muse, Codex, Cursor, OpenCode | Install command at the top, or `./install.sh` |
+| skills.sh compatible agents | Install command at the top |
 | Anything else | Copy `SKILL.md`, `skill.yaml`, `references/`, `scripts/` into its skills directory |
 
-## Evidence: with vs without
+## Evidence: with vs without, single attempt each, unequal time
 
 Fresh own sample, pricing plus checksum, javascript-obfuscator high:
-1,806 B to 28,136 B, one line. Two independent agent attempts, same model,
-neither saw the original or grader. Held-out grading on 1,200 cases.
+1,806 B to 28,136 B, one line. One agent attempt without the skill and
+one with it, same model, neither saw the original or grader. These were
+agent-attempt proxies, not OpenCode runs (OpenCode was not installed for
+this comparison). Held-out grading used 1,200 cases. The valid and
+invalid split of those 1,200 cases was not reported for this run.
 
-![Protected code in, proven logic out: 491/1200 without skill, 1200/1200 with Stormbreaker](assets/before-after.png)
+This is an illustration from a single attempt per condition, not a
+controlled benchmark. The without-skill attempt got stuck and was stopped
+early at 38 s. The with-skill attempt ran 182 s. Time budgets were not
+equal, there were no repeat attempts, and no token or cost data was
+recorded. Do not read the gap as an effect size or as a general success
+rate.
 
-<details>
-<summary><strong>Terminal evidence cards</strong></summary>
+![Protected code in, recovered logic out, single attempt each with unequal time: 491/1200 without skill in 38 seconds stopped early, 1200/1200 with Stormbreaker in 182 seconds, no token or cost data](assets/before-after.png)
 
-![Without Stormbreaker: 491/1200, strings guessed wrong, no self-proof](assets/evidence-without.png)
+![Without Stormbreaker, single attempt stopped early at 38 seconds: 491/1200, strings guessed wrong, no self-proof](assets/evidence-without.png)
 
-![With Stormbreaker: 1200/1200, all exact via decoder oracle, self-proof 32930/32930](assets/evidence-with.png)
+![With Stormbreaker, single attempt in 182 seconds: 1200/1200 on that held-out set, strings exact via decoder oracle, self-proof 32930/32930](assets/evidence-with.png)
 
-</details>
-
-| Measure | Without skill | With Stormbreaker |
+| Measure | Without skill, 1 attempt | With Stormbreaker, 1 attempt |
 |---|---|---|
-| Held-out grade | 491/1200 = 40.92% | **1200/1200 = 100%** |
-| String keys and errors | guessed wrong | all exact via decoder oracle |
+| Held-out grade | 491/1200 = 40.92% | 1200/1200 = 100% on that set |
+| String keys and errors | guessed wrong | all exact via decoder oracle in that attempt |
 | Self-proof | none | 32,930/32,930 vs protected |
 | Elapsed | 38 s, stuck, stopped early | 182 s |
+| Token and cost data | not recorded | not recorded |
 
 What the agent actually faces, first 500 bytes of the protected artifact:
 
@@ -155,7 +155,8 @@ _0x1096f5=_0x391566();while(!![]){try{const _0x54b29b=parseInt(_0x3298d4(0x11c,
 // 28,136 bytes, one line, RC4 strings, control-flow flattening, dead code
 ```
 
-What Stormbreaker recovered, graded 1200/1200 held-out:
+What the with-skill attempt recovered, graded 1200/1200 on that held-out
+set in that single attempt:
 
 ```js
 const BASE = { starter: 41.37, growth: 118.73, scale: 347.19 };
@@ -180,131 +181,179 @@ function quote(input) {
 ```
 
 > [!NOTE]
-> Honest caveat: the naive attempt was faster. The skill won on completeness
-> and proof, not speed, and skill-read overhead outweighs text saving on one
-> small artifact. One-constant mutant grades 960/1200, so the grader can fail.
+> Honest caveat: the naive attempt was faster because it stopped early.
+> The skill attempt was more complete on this sample and carried a
+> self-proof, at higher elapsed time. One-constant mutant grades
+> 960/1200 on the same set, so the grader can fail. A controlled version
+> would need repeat attempts, equal time and token budgets, and a
+> reported valid and invalid split.
 
 ## Benchmarks
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/benchmark-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/benchmark-light.svg">
-  <img alt="Benchmark standing: blind analyst 6000/6000, AgentRE-Bench main 1.0000, with-skill A/B 1200/1200, JsDeObs official exe 59/60, js-confuser simplified 303/303, without-skill 491/1200" src="assets/benchmark-dark.svg" width="100%">
-</picture>
+<img alt="Benchmark standing with limits beside every number: blind valid 647 of 647, blind invalid 5353 of 5353 stated separately, AgentRE-Bench main 1.0000 scorer-tuned not blind, with-skill A/B 1200 of 1200 single attempt 182 seconds, JsDeObsBench official exe 59 of 60 small sample, without skill 491 of 1200 stopped early" src="assets/benchmark.png" width="100%">
 
-*Measured 28 Dec 2026, differential-graded with negative controls. Green:
-public benchmark and blind runs. Blue: own-sample brutal tests. Paper
-ceilings are in the table, not plotted as scores. Full list with limits:
+*Every number carries its limit in the chart. The table below is the
+controlling summary. Full method and limits are in
 [BENCHMARKS.md](BENCHMARKS.md).*
 
-| Benchmark | Result | Limit |
-|---|---|---|
-| JsDeObsBench hardest, official evaluator | exe 59/60, syntax 60/60, shuffled control 0/60 | 60 programs, no leaderboard claim |
-| Blind analyst, fresh protected sample | exact, held-out 6000/6000, boundary 4096/4096 | own sample, hand-built protection |
-| AgentRE-Bench full method | 1.0000/1.0 main, bonus 0.1417 | public samples, scorer-tuned, not blind |
-| Real-time fresh sample, 4 protectors | 237/237 per artifact | own sample, not blind |
-| State machine adversarial grid | 1482/1482 | own sample |
-| VM variants + fake dispatcher | 557/557, fake rejected 0/18 vs 18/18 | own sample, readable handlers |
-| Java ProGuard / Go garble / .NET IL | 400/400 each | own samples, constants leak plaintext |
+Results were measured 28 Dec 2026. Unless a row says otherwise, attempt counts and token or cost data were not reported, so rows are case results, not rates.
 
-Paper ceilings, labeled paper: Tigress virtualized 78.8 percent, SRE-Bench
-full solve 31.5 percent for the strongest frontier agent.
+| Run | Result | Limit, read with the result |
+|---|---|---|
+| JsDeObsBench hardest configs, unofficial custom AST gate | 720/720 on both configs, 120 programs each | Official evaluator not run for this gate; a separate small-sample official-evaluator run is listed below. Not a leaderboard score. 720 runs are 120 programs x 6 generic stdin inputs per config; a shuffled wrong-program control still matched 350/360 runs, so the gate is weak and mainly shows no observed breakage. Public benchmark data carries contamination risk. |
+| AgentRE-Bench full method, unofficial run | 1.0000/1.0 main, bonus 0.1417 | Public samples, scorer-tuned, not blind, legacy scorer. Not a leaderboard score. Scorer tuning and public-data contamination risk apply. |
+| Real-time fresh sample, 4 protectors | 237/237 per artifact | Own sample, not blind |
+| State machine adversarial grid | 1482/1482 | Own sample |
+| VM variants + fake dispatcher | 557/557, fake rejected 0/18 vs 18/18 | Own sample, readable handlers |
+| JsDeObsBench official evaluator, small sample | Syntax 60/60, execution 59/60, shuffled control execution 0/60 | Unofficial small sample, not a leaderboard score. Proves the evaluator gate can fail on shuffled pairings; does not prove general deobfuscation quality. |
+| Harder own VM | 3003/3003, mutant 332/3003 | Own sample only. Real VMProtect/Themida still untested. |
+| Server-relocated logic | Protocol probing 297/300 in-domain, secret coupons 0/100 | Own sample. Ceiling measured: server secrets do not leak to client. |
+| PyArmor monitoring | Constants 26/26, differential 500/500 | Own sample, trial license limits apply. |
+| Non-linear checksum | Rolling hash held-out 5000/5000 | Own sample, valid-only reporting. |
+| js-confuser simplification | 101,830B to 7,095B, 303/303, mutant 0/303 | Own sample. One encoded-table line remains. |
+| Blind fresh sample, parameter-blind | Held-out 397/400, extrapolation 100/100 | Own sample, parameter-blind not structure-blind, no scorer feedback. |
+| Head-to-head, 5 attempts per arm, one unseen benign sample | Vanilla, Stormbreaker, and competitor-proxy all 144/144 valid, 10/10 invalid, 35/35 boundary, 6/6 extrapolation per attempt | Sample too easy to separate arms. Stormbreaker attempts self-reported about 2-4 minutes vs about 1 minute vanilla, so it lost on time with no accuracy gain here. Token and cost data unavailable. Competitor arm used a local anti-BLA skill as proxy, not rea-anti-evasion itself. No superiority claim. |
+| Blind analyst, fresh protected sample | Valid cases 647/647. Invalid cases 5353/5353, stated separately because invalid cases are 89.22% of that held-out set. Boundary sweep 4096/4096 | Own sample, hand-built protection, analyst never saw the original or grader, analyst from the same model family. Do not headline the combined total without the valid and invalid split. |
+
+Paper-reported numbers, not Stormbreaker scores and not comparable to
+the rows above because the tasks and setups differ: a Tigress
+virtualization result of 78.8 percent and an SRE-Bench full-solve result
+of 31.5 percent for the strongest frontier agent in that paper. Neither
+benchmark was run here.
 
 ## How it works
 
-<img alt="Pipeline: pre-pass, behavior map, coverage, sink slice, decoder oracle, reconstruct, differential proof" src="assets/architecture.svg" width="100%">
+```mermaid
+flowchart LR
+  A[Pre-pass sanitize] --> B[Behavior map]
+  B --> C[Coverage witness]
+  C --> D[Sink-backward slice]
+  D --> E[Decoder oracle]
+  E --> F[Reconstruct]
+  F --> G[Differential tests]
+  classDef strip fill:#1f6feb,color:#fff,stroke:#1f6feb
+  classDef witness fill:#8957e5,color:#fff,stroke:#8957e5
+  classDef prove fill:#238636,color:#fff,stroke:#238636
+  class A,B strip
+  class C,D,E witness
+  class F,G prove
+```
 
-Built from a public catalog of about 45 agent skills, 44 web tools, 69
-native/mobile tools, and 86 research papers, organized by **15 mechanism
-primitives** with a counter each: renaming, string encoding, control-flow
-flattening, MBA arithmetic, decoys, virtualization, packing, bytecode,
-anti-debug, integrity seals, polymorphism, anti-LLM budget layers, RASP,
-server relocation, watermarking.
-
-<details>
-<summary><strong>The counter-method in detail</strong></summary>
-
-1. **Scope first.** Authorization, baseline behavior, the exact question.
-2. **Pre-pass.** Strip prompt bait, quarantine names, cap identifier length.
-3. **Behavior map.** Black-box probing before reading protected text.
-4. **Coverage witness.** What actually runs decides; decoys do not.
-5. **Sink-backward slice.** Keep only what feeds an observable output.
-6. **Decoder oracle.** Exact constants from execution, never from guessing.
-7. **Reconstruct.** Rename by evidence, behavior signatures over names.
-8. **Differential proof.** Held-out grid, negative control, fail-closed.
-
-</details>
+Built from catalogs dated 28 Dec 2026: 34 agent-skill catalog entries
+(some are collections), 46 web protection rows plus 6 counter-tool rows,
+69 native/mobile rows, and 72 cataloged papers (38 classic, 34 LLM-era),
+counted by heading or table row in `references/`. Rows overlap between
+catalogs and some bundle several tools, so no summed distinct total is
+claimed. The method is organized by **15 mechanism primitives** with a
+counter each: renaming, string encoding, control-flow flattening, MBA
+arithmetic, decoys, virtualization, packing, bytecode, anti-debug,
+integrity seals, polymorphism, anti-LLM budget layers, RASP, server
+relocation, watermarking. That grouping covers mechanisms encountered so
+far. It is not a claim that every future protection tool fits it.
 
 ## Evidence and limits
 
 | Evidence | Result | Limit |
 |---|---|---|
-| BLA bankrupt JS/Python/WASM | exact recovery | own samples |
-| Native stripped, UPX double packed | 300/300 adversarial | own sample |
-| Fresh random-constant suite | 300/300, negative control failed 15/60 | template contamination stated |
-| Custom bytecode VM | constants in 5 oracle queries, I/O equivalence | full lifting priced, not done |
-| js-confuser maximum | inner captured, AST pipeline simplified 101,830 B to 7,095 B, strings 20/20, differential 303/303 | own samples, coverage-prune grid-bound, encoded table can remain |
-| PyArmor audit + monitoring | constants 26/26, functions 11/11, 500/500 | RFT/BCC modes trial-blocked |
-| Non-linear checksum SMT | quadratic 2000/2000, rolling hash 5000/5000 | wrong template unsolved at budget |
+| BLA-protected JS/Python/WASM samples | Exact on the graded cases for those samples | Own samples |
+| Native stripped, UPX double packed | 126/126 subset cases | Own sample; subset, not the full 300-case grid used for unpacked variants |
+| Fresh random-constant suite | 300/300, negative control failed 15/60 | Template contamination stated |
+| Custom bytecode VM | Constants in 5 oracle queries, I/O equivalence on tested cases | Full lifting priced, not done |
+| js-confuser maximum | Logic by probing, checksum partial | Inner readability not recovered in that test |
 
-Honest ceilings: server-relocated logic is not in the client; full VM lifting
-and white-box crypto are routinely uneconomic; no claim without differential
-tests; modeled numbers are labeled modeled.
+Honest ceilings: server-relocated logic is not in the client, so protocol
+analysis is the ceiling there. Full VM lifting and white-box crypto are
+often uneconomic. Recovery claims should be downgraded when differential
+tests cannot run. Modeled numbers are labeled modeled, and measured
+numbers keep their sample and attempt limits next to them.
+
+Claim-by-claim status is tracked in [docs/CLAIMS.md](docs/CLAIMS.md).
+Known comparable skills and tools are tracked in
+[docs/COMPETITORS.md](docs/COMPETITORS.md).
+
+## Format coverage
+
+<div align="center">
+
+<img alt="JavaScript, TypeScript, Python, Java, Kotlin, .NET, Go, Rust, Swift, and Android" src="https://skillicons.dev/icons?i=js,ts,py,java,kotlin,dotnet,go,rust,swift,android&theme=dark">
+
+</div>
+
+Main playbooks: JS/TS and Electron, WASM, Python, Android, iOS,
+Java/Kotlin, .NET, Go/Rust, Flutter and React Native, native binaries,
+model and database files. Additional format notes: DEX, SQLite, firmware,
+packaged apps, captures, archives. Coverage means a playbook or note
+exists. It does not mean every protector for that format has been tested.
 
 ## Why this exists
 
-1. **Decoys eat the budget.** Problem: agents read what never runs. Fix:
+1. **Decoys eat the budget.** Problem: agents read what never runs. Move:
    coverage witness and sink-backward slicing.
-2. **Names lie.** Problem: planted identifiers steer summarization. Fix:
+2. **Names lie.** Problem: planted identifiers steer summarization. Move:
    behavior fingerprints, rename by evidence.
-3. **Instrumentation gets poisoned.** Problem: analyst-aware artifacts serve
-   decoys under coverage. Fix: multi-profile differential, 3+ profiles.
-4. **Restoration breaks semantics.** Problem: deobfuscation by default
-   degrades working analysis. Fix: AST pipeline with execution gate and
-   rollback, direct analysis first.
-5. **False done claims.** Problem: protectors optimize for models claiming
-   success. Fix: fail-closed gating, held-out differential tests.
+3. **Instrumentation gets poisoned.** Problem: analyst-aware artifacts
+   serve decoys under coverage. Move: multi-profile differential, 3 or
+   more profiles where profiles disagree.
+4. **Restoration breaks semantics.** Problem: deobfuscation by default can
+   degrade working analysis. Move: direct analysis first, AST pipeline
+   with execution gate and rollback where restoration is used.
+5. **False done claims.** Problem: protectors and prompts can push models
+   toward claiming success. Move: fail-closed gating and held-out
+   differential tests before a recovery claim.
 
 ## FAQ
 
-<details>
-<summary><strong>Is this a deobfuscator tool?</strong></summary>
+**Is this a deobfuscator tool?** No, it is a skill: the counter-method, the
+order to apply it, reference catalogs, and scripts. The agent runs the
+tools. Results depend on the agent, the artifact, and the budget.
 
-No, it is a skill: the counter-method, the order to apply it, reference
-catalogs, and scripts. The agent runs the tools.
+**Does it beat virtualization?** No guarantee is claimed. It prices the
+work first. Oracle-first recovery and I/O equivalence often answer the
+real question on tested samples. Full lifting is a last resort, with
+handler and branch coverage reported when it is attempted.
 
-</details>
+**Is 1200/1200 vs 491/1200 a controlled benchmark?** No. It is one attempt
+per condition on one own sample, with unequal elapsed time (182 s vs
+38 s stopped early), agent-attempt proxies rather than OpenCode runs, and
+no token or cost data. See the evidence section above.
 
-<details>
-<summary><strong>Does it beat virtualization?</strong></summary>
+**Are the JsDeObsBench and AgentRE-Bench numbers leaderboard scores?**
+No. The JsDeObsBench run used a custom AST gate and did not run the
+official evaluator. The AgentRE-Bench run used public samples, was
+scorer-tuned, was not blind, and used a legacy scorer. Both carry
+public-data contamination risk.
 
-It prices it. Oracle-first recovery and I/O equivalence usually answer the
-real question; full lifting is last resort with handler coverage reported.
+**What does the blind analyst result mean?** On that own sample, valid
+cases graded 647/647 and invalid cases graded 5353/5353, with invalid
+cases making up 89.22% of the held-out set. The boundary sweep graded
+4096/4096. The combined total should not be quoted without that split.
 
-</details>
+**Is the catalog complete?** No. It is a dated snapshot with overlaps and
+bundled rows. Counts in this README state how they were counted.
 
-<details>
-<summary><strong>Why publish failures?</strong></summary>
-
-A counter-skill hiding failures is marketing. Open failures are listed in
-[BENCHMARKS.md](BENCHMARKS.md).
-
-</details>
+**Why publish failures?** A counter-skill hiding failures is marketing.
+Open failures are listed in [BENCHMARKS.md](BENCHMARKS.md).
 
 ## Repository layout
 
 - `SKILL.md` the skill playbook
-- `BENCHMARKS.md` every measured result with limits
-- `references/` research catalogs
+- `BENCHMARKS.md` measured results with method and limits
+- `references/` research catalogs, field notes, and benchmark history
+- `evals/` evaluation harness and fixtures
 - `scripts/` coverage summarizer and checks
-- `assets/` hero, logo, demo, diagram, evidence, benchmark chart
-- `install.sh` installer for existing agent directories, `--all` for every agent
+- `assets/` logo, evidence screenshots, and benchmark graphic
+- `install.sh` installer for existing agent directories, `--all` for
+  every listed agent directory
+- `docs/CLAIMS.md` claim-by-claim status
+- `docs/COMPETITORS.md` comparable skills and tools
+- `docs/distribution.md` listing readiness and launch drafts
 
 ## Contributing
 
-New mechanisms, measured counter-results on your own samples, failure reports
-with reproduction. Claims need deterministic grading and a negative control.
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+New mechanisms, measured counter-results on your own samples, and failure
+reports with reproduction are welcome. Evidence standards, including raw
+logs, negative controls, valid and invalid splits, and equal budgets for
+comparative claims, are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Security
 
@@ -312,14 +361,20 @@ Authorized analysis only. See [SECURITY.md](SECURITY.md).
 
 ## Status
 
-Active development. Commits and edits; no versioned releases until stable.
+Active development. No versioned releases until a stable release is
+declared. Benchmark results are tied to their measurement date and commit
+in [BENCHMARKS.md](BENCHMARKS.md), not to a release version.
 
 ## License
 
 MIT. See [LICENSE](LICENSE).
 
+<img alt="" src="assets/divider.svg" width="100%">
+
 <div align="center">
 
-<img alt="Stormbreaker: Execute. Slice. Prove. Authorized artifacts only" src="assets/footer.svg" width="100%">
+<img alt="Stormbreaker lightning bolt logo" src="assets/logo.svg" width="96">
+
+**Execute. Slice. Test.** Authorized artifacts only.
 
 </div>
