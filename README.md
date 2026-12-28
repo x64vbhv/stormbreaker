@@ -209,7 +209,7 @@ function quote(input) {
 
 ## Benchmarks
 
-<img alt="Benchmarks best first failing last with limits: blind valid 647 of 647 invalid 5353 of 5353 separate, VMProtect demo valid 300 of 300 invalid 58 of 58 boundary 80 of 80 demo build, CREBench key fresh 72 of 72 IV 3 of 18, AgentRE bonus 0.2000, BLA head-to-head valid 150 of 300 vs vanilla 75 of 300 boundary 38 of 53 vs 51 of 53 one attempt per arm, Themida DexGuard not run" src="assets/benchmark.png" width="100%">
+<img alt="Benchmarks best first failing last with limits: blind valid 647 of 647 invalid 5353 of 5353 separate, VMProtect demo valid 300 of 300 invalid 58 of 58 boundary 80 of 80 demo build, CREBench key fresh 72 of 72 IV 3 of 18, AgentRE bonus 0.2000, BLA head-to-head valid 150 of 300 vs vanilla 75 of 300 boundary 38 of 53 vs 51 of 53 one attempt per arm, enumeration retest 300 of 300 boundary 53 of 53 same sample not blind, Themida DexGuard not run" src="assets/benchmark.png" width="100%">
 
 *Every number carries its limit in the chart. The table below is the
 controlling summary. Full method and limits are in
@@ -232,7 +232,7 @@ Results were measured 28 Dec 2026. Unless a row says otherwise, attempt counts a
 | js-confuser simplification | 101,830B to 7,095B, 303/303, mutant 0/303 | Own sample. One encoded-table line remains. |
 | Blind fresh sample, parameter-blind | Held-out 397/400, extrapolation 100/100 | Own sample, parameter-blind not structure-blind, no scorer feedback. |
 | Head-to-head, 5 attempts per arm, one unseen benign sample | Vanilla, Stormbreaker, and competitor-proxy all 144/144 valid, 10/10 invalid, 35/35 boundary, 6/6 extrapolation per attempt | Sample too easy to separate arms. Stormbreaker attempts self-reported about 2-4 minutes vs about 1 minute vanilla, so it lost on time with no accuracy gain here. Token and cost data unavailable. Competitor arm used a local anti-BLA skill as proxy, not rea-anti-evasion itself. No superiority claim. |
-| BLA head-to-head, bla-agents bankrupt own sample, 1 attempt/arm | Stormbreaker valid 150/300, invalid 17/18, boundary 38/53, extrapolation 25/100; vanilla valid 75/300, invalid 16/18, boundary 51/53, extrapolation 25/100 | Coupon-heavy grid, enumeration fix integrated arms not re-run, no token/cost, no superiority claim |
+| BLA head-to-head, bla-agents bankrupt own sample, 1 attempt/arm | Stormbreaker valid 150/300, invalid 17/18, boundary 38/53, extrapolation 25/100; vanilla valid 75/300, invalid 16/18, boundary 51/53, extrapolation 25/100 | Coupon-heavy grid, no token/cost, no superiority claim. Enumeration-fix retest arm (same sample, fresh context): valid 300/300, invalid 18/18, boundary 53/53, extrapolation 100/100, mutant 4/300; 1 attempt, sample now known to method, not a blind score |
 | CREBench static subset, post-hoc retest | L1 family 15/24, Speck 0/6, shuffled 4/24; fresh key extraction 72/72, IV 3/18 | L1 post-hoc same subset; key fresh algorithm-blind 8 algorithms, IV partial. Unofficial, no leaderboard comparison. |
 | Blind analyst, fresh protected sample | Valid cases 647/647. Invalid cases 5353/5353, stated separately because invalid cases are 89.22% of that held-out set. Boundary sweep 4096/4096 | Own sample, hand-built protection, analyst never saw the original or grader, analyst from the same model family. Do not headline the combined total without the valid and invalid split. |
 
