@@ -124,6 +124,27 @@ Skipping ahead to decompilation is how protections win.
   output pairs. Nondeterminism marks seeded polymorphism or environment checks.
 - Timing differences under tooling mark analyst detection serving synthetic
   behavior. Capture at least two profiles when honeypots are suspected.
+- Enumerate structured input space before calling anything secret or
+  absent (BLA head-to-head lesson, 28 Dec 2026: the winning arm found
+  the optional coupon field, the losing rows were one unenumerated
+  region code and two unguessed coupons). Sweep, against a valid base
+  input, in this order: (1) optional-field names from a domain
+  dictionary (coupon, promo, discount, region, tier, loyalty, member,
+  channel, currency, and plurals/variants), each with a probe value,
+  watching for any output or error change versus absent, empty, and
+  null, which are three different states; (2) every value of a found
+  field whose space is structured: all 676 two-letter codes for
+  region/country-like fields, pattern families for coupons
+  (SAVE/NEW/FLAT/OFF/WELCOME/FIRST plus amounts 5/10/15/20/25/50/100/
+  200/250/500, with and without percent/flat suffixes), small integer
+  tiers, and case/whitespace variants of every hit; (3) interactions:
+  re-probe each found code against each found region/tier, because
+  discounts stack, exclude, or cap per region. Record probe count and
+  oracle throughput; only codes surviving full structured enumeration
+  plus a stated dictionary/random budget are exact-match secrets, and
+  the exhaustive-search bound gets reported instead of implied
+  recovery. A field or code not enumerated is unmeasured, never
+  absent.
 
 ### Stage 3: Coverage and differential coverage
 
@@ -280,10 +301,14 @@ kink to the exact unit and accept it only if two segments fit
 near-exactly where one line does not. Fit composites jointly (shared
 intercept, one slope per segment) over non-plateau points, then
 self-validate exact-cent agreement on fresh random probes before
-claiming equivalence. Secret codes behind an exact-match error oracle
-(case, whitespace, prefix, and type variants all rejected) do not leak:
-dictionary plus stated random budget, measure oracle throughput, and
-report the exhaustive-search bound instead of implying recovery.
+claiming equivalence. Before calling a code secret, enumerate the
+structured space: all 676 two-letter codes for region-like fields,
+pattern families for coupons (SAVE/NEW/FLAT/OFF plus common amounts),
+and sweep optional-field names against a valid base input; a found
+optional field means its value space gets enumerated too. Only codes
+surviving that enumeration are exact-match secrets: dictionary plus
+stated random budget, measure oracle throughput, and report the
+exhaustive-search bound instead of implying recovery.
 Extrapolation failure is usually an unscanned domain, not a ceiling;
 secret-value failure is a ceiling, measured.
 

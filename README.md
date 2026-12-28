@@ -209,7 +209,7 @@ function quote(input) {
 
 ## Benchmarks
 
-<img alt="Benchmarks with limits, good and failing: blind valid 647 of 647 and invalid 5353 of 5353 separate, JsDeObsBench execution 117 of 117 both configs subset with CodeBLEU about 0.500, CREBench L1 15 of 24 post-hoc with Speck 0 of 6 and key 0 of 24, AgentRE main 1.0000 scorer-tuned not blind with bonus 0.1417 open, blind fresh held-out 397 of 400, server secret coupons 0 of 100 ceiling" src="assets/benchmark.png" width="100%">
+<img alt="Benchmarks best first failing last with limits: blind valid 647 of 647 invalid 5353 of 5353 separate, VMProtect demo valid 300 of 300 invalid 58 of 58 boundary 80 of 80 demo build, CREBench key fresh 72 of 72 IV 3 of 18, AgentRE bonus 0.2000, BLA head-to-head valid 150 of 300 vs vanilla 75 of 300 boundary 38 of 53 vs 51 of 53 one attempt per arm, Themida DexGuard not run" src="assets/benchmark.png" width="100%">
 
 *Every number carries its limit in the chart. The table below is the
 controlling summary. Full method and limits are in
@@ -220,19 +220,20 @@ Results were measured 28 Dec 2026. Unless a row says otherwise, attempt counts a
 | Run | Result | Limit, read with the result |
 |---|---|---|
 | JsDeObsBench hardest configs, official test cases | Syntax and execution 117/117 in both configs, shuffled control 0/117, CodeBLEU about 0.499-0.500 | Unofficial subset, not a leaderboard score. Earlier generic gate retired for stdin crash-matching. Execution passes; exact author names do not recover. |
-| AgentRE-Bench full method, unofficial run | 1.0000/1.0 main, bonus 0.1417 | Public samples, scorer-tuned, not blind, legacy scorer. Not a leaderboard score. Scorer tuning and public-data contamination risk apply. |
+| AgentRE-Bench full method, unofficial run | 1.0000/1.0 main, bonus 0.2000 (was 0.1417) | Public samples, scorer-tuned, not blind, legacy scorer. Not a leaderboard score. Scorer tuning and public-data contamination risk apply. |
 | Real-time fresh sample, 4 protectors | 237/237 per artifact | Own sample, not blind |
 | State machine adversarial grid | 1482/1482 | Own sample |
 | VM variants + fake dispatcher | 557/557, fake rejected 0/18 vs 18/18 | Own sample, readable handlers |
 | JsDeObsBench official evaluator, small sample | Syntax 60/60, execution 59/60, shuffled control execution 0/60 | Unofficial small sample, not a leaderboard score. Proves the evaluator gate can fail on shuffled pairings; does not prove general deobfuscation quality. |
 | Harder own VM | 3003/3003, mutant 332/3003 | Own sample only. VMProtect official demo run: valid 300/300, invalid 58/58, boundary 80/80, mutant differs; demo build, behavior equivalence only. Themida/DexGuard untested. |
-| Server-relocated logic | Protocol probing 297/300 in-domain, secret coupons 0/100 | Own sample. Ceiling measured: server secrets do not leak to client. |
+| Server-relocated logic | Fresh full-domain probing in-domain 298/300, extrapolation 400/400, secret coupons 0/100 ceiling | Own sample. Ceiling measured: server secrets do not leak to client. |
 | PyArmor monitoring | Constants 26/26, differential 500/500 | Own sample, trial license limits apply. |
 | Non-linear checksum | Rolling hash held-out 5000/5000 | Own sample, valid-only reporting. |
 | js-confuser simplification | 101,830B to 7,095B, 303/303, mutant 0/303 | Own sample. One encoded-table line remains. |
 | Blind fresh sample, parameter-blind | Held-out 397/400, extrapolation 100/100 | Own sample, parameter-blind not structure-blind, no scorer feedback. |
 | Head-to-head, 5 attempts per arm, one unseen benign sample | Vanilla, Stormbreaker, and competitor-proxy all 144/144 valid, 10/10 invalid, 35/35 boundary, 6/6 extrapolation per attempt | Sample too easy to separate arms. Stormbreaker attempts self-reported about 2-4 minutes vs about 1 minute vanilla, so it lost on time with no accuracy gain here. Token and cost data unavailable. Competitor arm used a local anti-BLA skill as proxy, not rea-anti-evasion itself. No superiority claim. |
-| CREBench static subset, post-hoc retest | L1 family 15/24, Speck 0/6, key/IV 0/24, shuffled 4/24 | Unofficial subset, decompile text only, tuned on same subset, not fresh blinded, no leaderboard comparison. Key recovery unclaimed. |
+| BLA head-to-head, bla-agents bankrupt own sample, 1 attempt/arm | Stormbreaker valid 150/300, invalid 17/18, boundary 38/53, extrapolation 25/100; vanilla valid 75/300, invalid 16/18, boundary 51/53, extrapolation 25/100 | Coupon-heavy grid, enumeration fix integrated arms not re-run, no token/cost, no superiority claim |
+| CREBench static subset, post-hoc retest | L1 family 15/24, Speck 0/6, shuffled 4/24; fresh key extraction 72/72, IV 3/18 | L1 post-hoc same subset; key fresh algorithm-blind 8 algorithms, IV partial. Unofficial, no leaderboard comparison. |
 | Blind analyst, fresh protected sample | Valid cases 647/647. Invalid cases 5353/5353, stated separately because invalid cases are 89.22% of that held-out set. Boundary sweep 4096/4096 | Own sample, hand-built protection, analyst never saw the original or grader, analyst from the same model family. Do not headline the combined total without the valid and invalid split. |
 
 Paper-reported numbers, not Stormbreaker scores and not comparable to
