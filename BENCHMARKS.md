@@ -209,3 +209,8 @@ files in this repo, so they are not used as headline claims:
 | CREBench structure rules retest, same 24 subset | L1 15/24 (was 9/24), AES 6/6, RC4 6/6, DES 3/6, Speck 0/6, shuffled 4/24, L2 key 0/24 | Post-hoc tuning on same subset, not fresh blinded, unofficial, no leaderboard comparison; key recovery unclaimed |
 | Real VMProtect/Themida/DexGuard | Not run | No legitimate downloadable sample found; paid Windows/quote-only trial; own VM substitute only |
 | AgentRE bonus | 0.1417 open | Blocked, not routed around |
+
+## Continuous loop, 28 Dec 2026
+| Stateful decoder + anti-hook profile gradient, own sample | Naive cached/hooked 10/15, fresh-state plain-anchor 15/15, mutant 10/15 | Own hand-built sample, deterministic mechanism test, not agent head-to-head; next separating tier still needs blind attempts |
+| Crypto two-witness classifier, fresh synthetic feature records | Old block-size rule 300/400 (Speck 0/100), ARX rotation-pair + Feistel/perm/S-box rule 400/400 | Synthetic feature records only, not CREBench decompiled code; CREBench Speck 0/6 and L2 key 0/24 remain open until fresh blinded cases |
+| Evals sanity + frontmatter rerun | PASS, mutant FAIL expected, frontmatter ok, skill copies synced 279 lines | Grader sanity only, not agent performance |

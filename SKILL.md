@@ -179,6 +179,7 @@ Skipping ahead to decompilation is how protections win.
   LP/oracle-fitted reconstruction can pass exhaustive differential tests with
   different constants than the original. Label it fitted, report slack, and
   prefer literal recovery via decoder oracle when extrapolation matters.
+- Stateful session rotation: decoder keys and rates can rotate per call count. Probe with fresh state per batch, record call index with every oracle answer, and anchor on the plain profile when hooked/instrumented profiles disagree; a long-session cached rate is a decoy witness.
 - Decoder caches poison: a mis-transcribed decoder key can cache wrong
   plaintext for the process. Re-run decoder-oracle work in a fresh process
   before trusting decoded strings.
@@ -259,7 +260,7 @@ key schedule shape, round count and loop nesting, rotation amounts and
 direction, permutation or S-box table dimensions, Feistel versus SPN
 versus ARX data flow, and endianness at load/store. DES-like evidence is
 64-bit Feistel halves with expansion/permutation tables; Speck-like
-evidence is ARX rounds with word-size rotations and round-key addition;
+evidence is ARX rounds with the rotation pair (right 7, left 2 on 16-bit words, scaled by word size) plus round-key addition and XOR; DES-like needs Feistel plus permutation tables plus eight S-boxes together, block size alone confuses the two;
 AES-like evidence is 16-byte state, SubBytes/ShiftRows/MixColumns shape,
 or the AES S-box; RC4-like evidence is a 256-byte permutation state with
 KSA/PRGA index updates. If witnesses conflict or only constants match,
