@@ -327,9 +327,27 @@ Open failures are listed in [BENCHMARKS.md](BENCHMARKS.md).
 
 ## Contributing
 
-New mechanisms, measured counter-results on your own samples, and failure
-reports with reproduction are welcome. Evidence standards, including raw
-logs, negative controls, valid and invalid splits, and equal budgets for
+Could not decrypt or recover something, got a wrong answer, or are
+unsatisfied with a result? Open an
+[issue](https://github.com/x64vbhv/stormbreaker/issues/new/choose) and
+report it. Failure reports are how this skill improves, and a good one
+can become a contribution.
+
+Use this format so it can be reproduced and fixed:
+
+- **Artifact:** format and protection, for example javascript-obfuscator
+  high, PyArmor, VMProtect demo. Only artifacts you own or are authorized
+  to test. Never attach third-party secrets or protected artifacts.
+- **Agent and model:** which coding agent and model you ran.
+- **What you asked:** the exact prompt, if you can share it.
+- **What happened:** where it broke, wrong answer, refusal, timeout, or
+  partial recovery.
+- **Expected:** the correct recovery, if you know it.
+- **Evidence:** differential results with valid and invalid split,
+  negative control, measured time and artifact size.
+
+New mechanisms and measured counter-results on your own samples are also
+welcome. Evidence standards, including raw logs and equal budgets for
 comparative claims, are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Security
