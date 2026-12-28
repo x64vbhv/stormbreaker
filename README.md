@@ -4,47 +4,28 @@
 
 ### Execute. Slice. Prove. Recover real logic from protected code without reading the decoys.
 
-An anti-obfuscation agent skill. Protection tools now blind AI
-reverse-engineering agents with decoy functions, honey source maps, giant
-identifiers, token-budget tar pits, and prompt bait. Stormbreaker executes
-first, measures coverage, slices backwards from sinks, treats decoders as
-oracles, and tests reconstructions with differential tests.
+Stormbreaker is an agent skill for recovering logic from protected code
+you are authorized to analyze. Instead of reading decoys from top to
+bottom, the agent runs the artifact, checks what actually executed,
+slices backwards from the sink, uses decoders as oracles, and tests the
+reconstruction against the original.
 
-<div align="center">
+[![GitHub stars](https://custom-icon-badges.demolab.com/github/stars/x64vbhv/stormbreaker?style=flat-square&logo=star&logoColor=white&color=2563EB&labelColor=0D1117)](https://github.com/x64vbhv/stormbreaker/stargazers)
+[![License](https://custom-icon-badges.demolab.com/github/license/x64vbhv/stormbreaker?style=flat-square&logo=law&logoColor=white&color=8B5CF6&labelColor=0D1117)](LICENSE)
+[![Last commit](https://custom-icon-badges.demolab.com/github/last-commit/x64vbhv/stormbreaker?style=flat-square&logo=git-commit&logoColor=white&color=059669&labelColor=0D1117)](https://github.com/x64vbhv/stormbreaker/commits/main)
 
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=18&duration=2200&pause=900&color=38BDF8&center=true&vCenter=true&width=640&height=30&lines=Execute+first.+Read+what+ran.;Slice+backwards+from+the+sink.;Prove+it+with+differential+tests." alt="Execute first. Read what ran. Slice backwards from the sink. Prove it with differential tests." />
+[Quick Start](#quick-start) · [Showcases](#showcases) ·
+[Benchmarks](#benchmarks) · [How It Works](#how-it-works) ·
+[Evidence and Limits](#evidence-and-limits) · [FAQ](#faq)
 
-<a href="https://github.com/x64vbhv/stormbreaker/stargazers"><img src="https://custom-icon-badges.demolab.com/github/stars/x64vbhv/stormbreaker?style=for-the-badge&logo=star&logoColor=white&color=2563EB&labelColor=0D1117" alt="GitHub stars" /></a>
-<a href="https://github.com/x64vbhv/stormbreaker/blob/main/LICENSE"><img src="https://custom-icon-badges.demolab.com/github/license/x64vbhv/stormbreaker?style=for-the-badge&logo=law&logoColor=white&color=8B5CF6&labelColor=0D1117" alt="License" /></a>
-<a href="https://github.com/x64vbhv/stormbreaker/commits/main"><img src="https://custom-icon-badges.demolab.com/github/last-commit/x64vbhv/stormbreaker?style=for-the-badge&logo=git-commit&logoColor=white&color=059669&labelColor=0D1117" alt="Last commit" /></a>
-<a href="https://github.com/x64vbhv/stormbreaker/forks"><img src="https://custom-icon-badges.demolab.com/github/forks/x64vbhv/stormbreaker?style=for-the-badge&logo=repo-forked&logoColor=white&color=D97706&labelColor=0D1117" alt="GitHub forks" /></a>
-
-<img src="https://skillicons.dev/icons?i=js,ts,py,wasm,java,kotlin,go,rust,cs,cpp&theme=dark&perline=10" alt="Formats covered: JavaScript, TypeScript, Python, WebAssembly, Java, Kotlin, Go, Rust, C#, C++" height="42" />
-
-**[Quick Start](#quick-start)** &nbsp;·&nbsp; **[Showcases](#showcases)** &nbsp;·&nbsp; **[Benchmarks](#benchmarks)** &nbsp;·&nbsp; **[How It Works](#how-it-works)** &nbsp;·&nbsp; **[Evidence and Limits](#evidence-and-limits)** &nbsp;·&nbsp; **[FAQ](#faq)**
-
-</div>
-
-> [!TIP]
-> **Find Stormbreaker useful?** Please consider [giving it a star](https://github.com/x64vbhv/stormbreaker) ⭐ — stars are how other agent builders find this project.
-
-<div align="center">
-
-<a href="https://github.com/x64vbhv/stormbreaker"><img src="https://img.shields.io/badge/Star_this_repo-on_GitHub-2563EB?style=for-the-badge&logo=github&logoColor=white&labelColor=0D1117" alt="Star Stormbreaker on GitHub" /></a>
-
-</div>
-
----
+If Stormbreaker helps you, consider [starring the repo](https://github.com/x64vbhv/stormbreaker).
+It helps other agent builders find it.
 
 > [!WARNING]
-> **Authorized use only.** Artifacts you own or are authorized to test: your
-> own builds, scoped engagements, CTF and crackme challenges, open-source
-> artifacts, malware in an isolated sandbox. Not for cloning products,
-> bypassing licensing, or extracting other people's secrets.
-
-| Without a method like this | With Stormbreaker |
-|---|---|
-| Agent reads top to bottom, burns budget on decoys that never run, trusts planted names and comments, reconstructs logic that was never real. | Pre-pass strips bait before reading. Coverage shows what executes. Slicing discards the rest. The aim is to ship a reconstruction only with differential tests and a negative control, and to label partial recovery as partial. |
+> **Authorized use only.** Use it on artifacts you own or are authorized
+> to test, including scoped engagements, CTFs, open-source artifacts, and
+> malware in an isolated sandbox. Not for cloning products, bypassing
+> licensing, or extracting other people's secrets.
 
 ## Quick start
 
@@ -92,9 +73,8 @@ not executed in that simulation. See [BENCHMARKS.md](BENCHMARKS.md).
 
 ## Showcases
 
-Named cases from testing on our own samples. These are individual case
-results, not success rates. Attempt counts and token or cost data were not
-reported for these rows, so do not read them as comparative benchmarks.
+Cases from testing on our own samples. These are individual results, not
+success rates or comparative benchmarks.
 
 | Case | What the protector did | Result, with limit |
 |---|---|---|
@@ -106,59 +86,43 @@ reported for these rows, so do not read them as comparative benchmarks.
 
 ## In the box
 
-Counts below were checked against the files in this repo. Catalog rows
-overlap between files and some rows bundle several tools, so there is no
-honest summed total of distinct tools and skills.
+- **15 mechanism primitives** in `SKILL.md`, each with a counter. A new
+  mechanism may not fit the current grouping.
+- **11 main format playbooks**, plus notes for DEX, SQLite, firmware,
+  packaged apps, captures, and archives.
+- **Reference catalogs** in `references/`: 34 agent-skill entries, 46 web
+  protection rows plus 6 counter-tool rows, and 69 native/mobile rows.
+  Rows overlap and some bundle several tools, so there is no honest summed
+  total. Inclusion is not independent verification of every claim.
+- **72 cataloged papers**: 38 classic and 34 LLM-era. Selected findings
+  became decision rules. Paper-reported results were not independently
+  reproduced unless a result below says so.
+- **Measured cases** with differential grading, negative controls where
+  used, and limits next to the numbers.
 
-| | |
-|---|---|
-| **15 mechanism primitives** | Mechanisms encountered so far are grouped into fifteen primitives in `SKILL.md`, each with a counter. A new mechanism may not fit the current grouping. |
-| **11 main format playbooks, plus format notes** | Main playbooks: JS/TS/Electron, WASM, Python, Android, iOS, Java/Kotlin, .NET, Go/Rust, Flutter/React Native, native, model and database files. Additional format notes cover DEX, SQLite, firmware, packaged apps, captures, and archives. Some notes overlap the main playbooks, so they are not counted as separate playbooks. |
-| **Reference catalogs in `references/`** | 34 agent-skill catalog entries (some entries are collections), 46 web protection rows plus 6 counter-tool rows, and 69 native/mobile rows, counted by heading or table row. Inclusion in a catalog is not independent verification of every claim in the entry. See the verification labels in each file. |
-| **72 cataloged papers** | 38 classic and 34 LLM-era paper entries, counted by heading in `references/research-papers-classic.md` and `references/research-papers-llm-era.md`. Selected findings were turned into decision rules. Paper-reported results were not independently reproduced unless a result below says so. |
-| **Measured case results** | Differential grading and negative controls on the graded runs reported here, with limits next to the numbers. Paper-reported numbers are labeled as paper-reported and are not Stormbreaker scores. |
+The catalogs are a snapshot from 28 Dec 2026 and will lag new shields.
+Treat entries as leads to verify, not as a complete census.
 
-The catalogs are a dated snapshot from 28 Dec 2026. New shields ship
-often and the catalog will lag them. Treat catalog entries as leads to
-verify, not as a complete or current census.
+Use it when your own artifact is full of decoys, a protector hangs or
+poisons analysis, constants are encoded or sealed, a VM hides the logic,
+or names cannot be trusted.
 
-## Use it when
-
-| Situation | Stormbreaker move |
-|---|---|
-| Your own shipped artifact reads as decoys | Coverage witness, sink slice, differential tests |
-| A protector hangs or poisons analysis | Inspector coverage, in-process route, profile diffing |
-| Constants are encoded or sealed | Decoder oracle, constant folding, checksum synthesis where the checksum is linear |
-| A VM hides the logic | Oracle pricing first, trace-free lifting branch, I/O equivalence, with lifting cost stated |
-| Names lie | Behavior signature vectors, never name plausibility |
-
-## Works with
-
-Agents that read the `SKILL.md` skill format. The skill text itself has
-no runtime dependency, but analyzing an artifact may still need local
-runtimes and tools for that artifact format.
-
-| Agent | Route |
-|---|---|
-| Muse, Codex, Cursor, OpenCode | Install command at the top, or `./install.sh` |
-| skills.sh compatible agents | Install command at the top |
-| Anything else | Copy `SKILL.md`, `skill.yaml`, `references/`, `scripts/` into its skills directory |
+It works with agents that read the `SKILL.md` format, including Muse,
+Codex, Cursor, OpenCode, and skills.sh compatible agents. The skill text
+has no runtime dependency, but analyzing an artifact may need local tools
+for that format.
 
 ## Evidence: with vs without, single attempt each, unequal time
 
-Fresh own sample, pricing plus checksum, javascript-obfuscator high:
-1,806 B to 28,136 B, one line. One agent attempt without the skill and
-one with it, same model, neither saw the original or grader. These were
-agent-attempt proxies, not OpenCode runs (OpenCode was not installed for
-this comparison). Held-out grading used 1,200 cases. The valid and
-invalid split of those 1,200 cases was not reported for this run.
+Fresh own pricing sample, protected with javascript-obfuscator high:
+1,806 B became 28,136 B on one line. One attempt ran without the skill
+and one with it. Same model, neither saw the original or grader.
 
-This is an illustration from a single attempt per condition, not a
-controlled benchmark. The without-skill attempt got stuck and was stopped
-early at 38 s. The with-skill attempt ran 182 s. Time budgets were not
-equal, there were no repeat attempts, and no token or cost data was
-recorded. Do not read the gap as an effect size or as a general success
-rate.
+This is an illustration, not a controlled benchmark: one attempt each,
+agent-attempt proxies rather than OpenCode runs, unequal time (38 s
+stopped early vs 182 s), no repeats, no token or cost data, and no
+reported valid/invalid split for the 1,200 held-out cases. Do not read
+the gap as an effect size or a general success rate.
 
 ![Protected code in, recovered logic out, single attempt each with unequal time: 491/1200 without skill in 38 seconds stopped early, 1200/1200 with Stormbreaker in 182 seconds, no token or cost data](assets/before-after.png)
 
@@ -208,13 +172,8 @@ function quote(input) {
 }
 ```
 
-> [!NOTE]
-> Honest caveat: the naive attempt was faster because it stopped early.
-> The skill attempt was more complete on this sample and carried a
-> self-proof, at higher elapsed time. One-constant mutant grades
-> 960/1200 on the same set, so the grader can fail. A controlled version
-> would need repeat attempts, equal time and token budgets, and a
-> reported valid and invalid split.
+A one-constant mutant grades 960/1200 on the same set, so the grader can
+fail.
 
 ## Benchmarks
 
@@ -261,12 +220,6 @@ flowchart LR
   D --> E[Decoder oracle]
   E --> F[Reconstruct]
   F --> G[Differential tests]
-  classDef strip fill:#1f6feb,color:#fff,stroke:#1f6feb
-  classDef witness fill:#8957e5,color:#fff,stroke:#8957e5
-  classDef prove fill:#238636,color:#fff,stroke:#238636
-  class A,B strip
-  class C,D,E witness
-  class F,G prove
 ```
 
 Built from catalogs dated 28 Dec 2026: 34 agent-skill catalog entries
@@ -303,12 +256,6 @@ Known comparable skills and tools are tracked in
 
 ## Format coverage
 
-<div align="center">
-
-<img alt="JavaScript, TypeScript, Python, Java, Kotlin, .NET, Go, Rust, Swift, and Android" src="https://skillicons.dev/icons?i=js,ts,py,java,kotlin,dotnet,go,rust,swift,android&theme=dark">
-
-</div>
-
 Main playbooks: JS/TS and Electron, WASM, Python, Android, iOS,
 Java/Kotlin, .NET, Go/Rust, Flutter and React Native, native binaries,
 model and database files. Additional format notes: DEX, SQLite, firmware,
@@ -317,19 +264,14 @@ exists. It does not mean every protector for that format has been tested.
 
 ## Why this exists
 
-1. **Decoys eat the budget.** Problem: agents read what never runs. Move:
-   coverage witness and sink-backward slicing.
-2. **Names lie.** Problem: planted identifiers steer summarization. Move:
-   behavior fingerprints, rename by evidence.
-3. **Instrumentation gets poisoned.** Problem: analyst-aware artifacts
-   serve decoys under coverage. Move: multi-profile differential, 3 or
-   more profiles where profiles disagree.
-4. **Restoration breaks semantics.** Problem: deobfuscation by default can
-   degrade working analysis. Move: direct analysis first, AST pipeline
-   with execution gate and rollback where restoration is used.
-5. **False done claims.** Problem: protectors and prompts can push models
-   toward claiming success. Move: fail-closed gating and held-out
-   differential tests before a recovery claim.
+- Decoys eat the budget. Coverage and sink-backward slicing show what ran.
+- Names lie. Behavior fingerprints are safer than planted identifiers.
+- Instrumentation can be poisoned. Compare profiles instead of trusting
+  one coverage run.
+- Restoring code can break semantics. Analyze directly first, and gate
+  any restoration with execution tests and rollback.
+- Agents claim success too early. Held-out differential tests come before
+  a recovery claim.
 
 ## FAQ
 
@@ -397,13 +339,3 @@ in [BENCHMARKS.md](BENCHMARKS.md), not to a release version.
 ## License
 
 MIT. See [LICENSE](LICENSE).
-
-<img alt="" src="assets/divider.svg" width="100%">
-
-<div align="center">
-
-<img alt="Stormbreaker lightning bolt logo" src="assets/logo.svg" width="96">
-
-**Execute. Slice. Test.** Authorized artifacts only.
-
-</div>
