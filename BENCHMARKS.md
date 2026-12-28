@@ -28,13 +28,16 @@ are not our scores.
 | Exception-dispatch | reconstruction 2000/2000 |
 | Checksum synthesis | 2000/2000, about 3.3k queries |
 | PyArmor snapshot | constants 17/18, differential 300/300 |
+| PyArmor audit+monitoring snapshot | constants 26/26, functions 11/11, differential 500/500, RFT/BCC trial license blocked |
+| Non-linear checksum quadratic SMT | exact coefficients, differential 2000/2000, mutant valid 0/500 |
+| Non-linear checksum rolling hash QF_BV | Bitwuzla solved about 108 s, held-out 5000/5000, Z3 unknown at 60 s, wrong template unsolved at 150 s |
 | js-confuser witness | inner source captured, differential exposed |
 | Inspector coverage vs debug protection | 610 ms clean exit |
 
 ## Open failures
 
 - AgentRE-Bench bonus dropper 0.1417, blind score unproven.
-- PyArmor bytecode internals, non-linear checksum synthesis.
+- PyArmor bytecode internals and RFT/BCC modes (trial license blocked generation), wrong-template checksum unsolved at stated solver budget.
 - js-confuser inner readability, server-relocated logic.
 
 ## Field notes
@@ -69,3 +72,21 @@ are not our scores.
 ## Server-relocated and blind fresh-sample, 28 Dec 2026
 | Server-relocated own client+server | static leaks 0/20, offline 0/20, in-domain 297/300, known promo 98/100, secret coupon 0/100, extrapolation 40/200, invalid 100/100, mutant 0/300, 1,280 queries |
 | Blind fresh protected sample | params 15/15, held-out 397/400, extrapolation 100/100, invalid 100/100, mutant 0/400 valid, leaks 0/11, 612 probes, parameter-blind only |
+
+## Gaps 4+5 loop, 28 Dec 2026
+| Test | Result |
+|---|---|
+| PyArmor PEP 578 audit hook pre-import | wrapper compile/exec/open provenance, no app bodies, late install sees none |
+| PyArmor PEP 669 monitoring pre-import | 11/11 functions incl. nested, call graph, returns, branches, instruction offsets, about 5x exercise overhead |
+| Monitoring filename trap | "<frozen app>" filter miss plus DISABLE blinded harness 1/15 code objects, fixed |
+| dis/marshal armored functions | IndexError, unmarshallable, segfault exit 139, subprocess isolation required |
+| Quadratic checksum SMT | exact, 2000/2000, axis-linear valid-only 11/500 |
+| Rolling hash checksum Bitwuzla QF_BV | solved about 108 s, 5000/5000 held-out, mutant valid 4/500 |
+| Rolling hash structural inversion | 28 s, exact multiplier, 15-seed equivalence class |
+| Negative controls | random oracle rejected pre-SMT, wrong template unsolved at 150 s budget |
+
+## Lean loop, 28 Dec 2026
+| JsDeObsBench official evaluator, hardest configs | syntax 60/60, exe 59/60, CodeBLEU 0.508/0.504 | 60/36,260 programs, no leaderboard claim |
+| Shuffled negative control | exe 0/60 | official gate discriminates |
+| Combined dispatch plus integrity own sample | pristine 400/400, patched 0/400 | own sample |
+| CREBench / DecBench | not run | approval and toolchain gates stated |

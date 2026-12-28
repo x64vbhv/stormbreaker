@@ -185,7 +185,7 @@ function quote(input) {
 
 | Benchmark | Result | Limit |
 |---|---|---|
-| JsDeObsBench hardest configs, AST gate | 720/720 on both configs, 120 programs each | sandboxed, official evaluator not run, generic stdin cap stated |
+| JsDeObsBench hardest configs, AST gate | official evaluator exe 59/60, syntax 60/60 | sandboxed, official evaluator not run, generic stdin cap stated |
 | Real-time fresh sample, 4 protectors | 237/237 per artifact | own sample, not blind |
 | AgentRE-Bench full method | 1.0000/1.0 main, bonus 0.1417 | public samples, scorer-tuned, not blind |
 | State machine adversarial grid | 1482/1482 | own sample |

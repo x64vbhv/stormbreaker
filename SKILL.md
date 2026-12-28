@@ -519,8 +519,8 @@ Papers round 2, 15 beyond the cataloged 71:
   can segfault; snapshot attempts must be subprocess-isolated.
 - Checksum synthesis closed for linear: structured field-wise probing recovers
   exact weights, modulus, target in about 3.3k queries, differential 2000/2000
-  including harder variants. Non-linear checksum is detected by linearity
-  check, not solved; say so.
+  including harder variants. Non-linear checksum: see gaps 4+5 section below,
+  quadratic form and rolling-hash templates solved, wrong template capped.
 - js-confuser witness closed: whole program hides inside a Function string;
   hook the Function constructor to capture inner source, unfiltered inspector
   coverage shows the real functions. Filename-filtered coverage is a trap.
@@ -742,3 +742,155 @@ sealed functions:
   description, license stated, README install first, listing copy with
   measured numbers and limits in the same breath, authorized-use framing
   in every post. Traction is not a claim until installs exist.
+
+## Server-relocated logic: protocol analysis playbook, measured 28 Dec 2026
+
+Own client plus local server sample, pricing logic only on server, 18 secret
+parameters, analyst had client and live protocol only:
+
+- Static client extraction: 0 of 20 secret values or codes present in client
+  (word-boundary grep; substring grep false-positives on IP octets and encoded
+  integers). Offline client: 0 of 20 quotes succeeded. Absent, not hidden,
+  is measurable, state both numbers.
+- Behavior map first: enums and endpoint from client, error codes and
+  precedence from double-invalid probes (plan, then units, then region, then
+  coupon), one promo code leaked by the client UI itself. Check what the
+  client legitimately carries before probing: enums, promo codes, feature
+  flags are protocol surface, not secrets.
+- API probing: 1,280 queries (scan 0 to 120 units, all plan by region, plus
+  180-code coupon dictionary) recovered the observable function in-domain:
+  297 of 300 held-out exact, 98 of 100 with known promo, 100 of 100 invalid,
+  mutant control 0 of 300. The 3 misses were 1-cent rounding; snap fitted
+  coefficients to plausible decimal precision before grading exact-match.
+- Identifiability cap: only composite products (base times region multiplier,
+  rate times region multiplier) are recoverable. Decomposition into the 18
+  named server parameters is underdetermined by any amount of probing; report
+  composites as composites, never invent the factorization. Directly named
+  parameters recovered: 2 of 18 (tier threshold, known promo value).
+- Hard cap, measured: secret coupon codes 0 of 100 held-out (dictionary found
+  only the client-leaked code), extrapolation past scanned domain 40 of 200
+  (hidden second tier and cap beyond 120 units). Unqueried input space is
+  unrecovered logic: secret codes, high-volume tiers, caps, stateful and
+  per-account rules. Scan domain must be declared with every claim; widen
+  scans to boundary values the protocol accepts, not plausible values, when
+  budget and authorization allow, and price rate limits and probe detection.
+- Honest deliverable: protocol spec plus in-domain behavior clone with query
+  count, domain, and per-class rates. Never call it logic recovery. Server
+  internals, secret sets, and out-of-domain rules stay unrecovered, say so.
+
+## Blind fresh-sample protocol, measured 28 Dec 2026
+
+Fresh protected sample, generator sealed truth, analyst blind, no scorer
+feedback until reconstruction frozen by hash:
+
+- Separation: generator uses SystemRandom parameters, prints only artifact
+  and truth hashes, never parameters. Analyst reads only the protected
+  artifact and probes it black-box. Reconstruction file hash recorded before
+  the grader opens truth. Grader bugs found after freezing (extra response
+  field in equality, substring leak false positives) are fixed in the grader
+  only, reconstruction untouched, and disclosed in the report.
+- Result: 612 probes, parameters 15 of 15 recovered within tolerance,
+  held-out 397 of 400 exact (misses at rounding precision), extrapolation
+  100 of 100 where cap plateau was inside scan domain, invalid and
+  double-invalid 100 of 100, mutant control 0 of 400 valid, static leaks
+  0 of 11 constants. Per-class rates mandatory; mutant passes on invalid
+  classes (94 of 100) because errors do not depend on the mutated value,
+  which is why valid-only mutant rate is the control that counts.
+- Template contamination stated: analyst knew the logic family and category
+  names, only parameters were blind. That caps the claim at parameter-blind,
+  not structure-blind. A stronger run needs a generator family the analyst
+  has not seen, or a second analyst. Never upgrade the label.
+- Plateau detection decides extrapolation: cap and minimum recovered only
+  because plateaus fell inside the scan. No plateau in scan means clip values
+  are unknown, not absent; declare them unrecovered.
+
+## Gaps 4+5 closures, measured 28 Dec 2026
+
+### PyArmor PEP 578 audit hook + PEP 669 monitoring, deeper
+Own sample, PyArmor 9.3.2 trial default mode, Python 3.12. RFT and BCC
+generation both failed out of license on trial; that cap is measured, not
+assumed. Harness installed before import, subprocess per mode, 5 reps:
+- Snapshot alone: globals plaintext, constants 26/26, top-level functions
+  9/11, differential 500/500, mutated-constant control differs. Nested
+  functions only appear as code-object constants.
+- Audit hook (PEP 578) pre-import adds provenance, not bodies: compile
+  source captured is the 24,557-byte obfuscated wrapper with no secret
+  string, exec code is module wrapper only, open/import/marshal.loads
+  events fingerprint the runtime load (marshal payloads were stdlib, none
+  was app code). Late install sees zero compile/exec/open app events.
+  Audit hooks cannot be removed and there is no removal API, but they only
+  see audit events, never calls, lines, or returns. Harness self-noise:
+  own id() calls fire builtins.id audit events, thousands under monitoring
+  callbacks; do not use id() inside callbacks, or filter self events.
+- Monitoring (PEP 669) pre-import is the deep channel: PY_START, PY_RETURN,
+  CALL, LINE, BRANCH, INSTRUCTION all fire inside armored bodies. Functions
+  11/11 including nested clamp/scale and genexpr, call graph with exact
+  edge counts, return values, 16 distinct branch sites, instruction
+  offsets per function. Differential stays 500/500. Cost: exercise median
+  about 482 ms versus about 95 ms uninstrumented on this host, roughly 5x
+  with LINE+BRANCH+CALL all on; enable PY_START+PY_RETURN first, add
+  LINE/BRANCH/INSTRUCTION only for the functions under study.
+- Filename trap, measured the hard way: armored code objects report
+  co_filename "<frozen app>", not the dist path. A filter matching only the
+  dist path plus returning sys.monitoring.DISABLE for non-matches blinded
+  the harness to every armored body (1 code object seen instead of 15),
+  because DISABLE is per code object and permanent for that run. Never
+  return DISABLE for code you have not positively classified; accept
+  "<frozen ...>" filenames as app code until proven otherwise.
+- Monitoring is cooperative: target code that knows the tool id can call
+  sys.monitoring.set_events(tool_id, 0) and go dark, verified on a plain
+  sample. Audit hook is the non-removable channel, monitoring is the deep
+  channel; run both, and treat a sudden event stop as a finding.
+- Bytecode still armored: dis raises IndexError on some functions and
+  segfaults (exit 139) on others, marshal.dumps raises unmarshallable
+  object. Every dis/marshal attempt in its own subprocess, always.
+- Code-object metadata leaks structure even when bodies stay armored:
+  varnames, names, firstlineno, nested code constants, closure cells,
+  class method tables. Read those before oracle probing.
+
+### Non-linear checksum SMT lane
+Solvers checked by install, not assumed: z3-solver and bitwuzla 0.11.1
+both install as wheels in a venv on this host.
+- Quadratic-form checksum (x^2, y^2, xy interaction terms): axis-linear
+  model accepts only 11/500 oracle-valid codes. Sweep check field per
+  letter pair to get positive equations, SMT over bounded integer
+  coefficients recovers exact coefficients, differential 2000/2000,
+  mutant coefficient accepts 0/500 valid codes. Honest label: non-linear
+  in inputs, linear in unknown coefficients, modular linear algebra also
+  solves it; SMT value is template solving without deriving the algebra.
+- Rolling multiplicative hash, genuinely non-linear in unknowns
+  (h = ((h xor b) * P) mod 2^16, unknown seed and P, valid iff
+  (h + num) mod 97 == target): sweep num to learn h mod 97 per payload,
+  8 observations, QF_BV with BV_UREM. Z3 returned unknown at 60 s timeout.
+  Bitwuzla solved in about 108 s, multiplier exact, seed in the correct
+  equivalence class, held-out differential 5000/5000, valid-only 43/43,
+  mutant multiplier accepts 4/500 valid codes. Do not claim Z3 cannot;
+  claim unknown at the stated timeout, Bitwuzla first for QF_BV residue
+  problems, with a hard solver budget.
+- Structural inversion beat SMT on the same sample: brute odd multiplier,
+  invert rounds backward from the residue class, intersect seed sets
+  across observations. 28 s, exact multiplier, 15-seed equivalence class,
+  14/15 seeds held-out 5000/5000 and one 4995/5000, so 8 observations do
+  not pin equivalence; counterexample-guided extra observations prune it.
+  Price inversion and meet-in-the-middle before SMT when rounds invert.
+- Equivalence, not exact parameters, is the deliverable when observation
+  is modulo a small number: report the class, prove predictive
+  equivalence on held-out plus valid-only rates. Overall differential
+  alone is a trap at low valid density; a mutant scored 491/500 overall
+  while accepting 0/500 valid codes. Always report valid-only.
+- Negative controls mandatory: random oracle has no residue and is
+  rejected before SMT; wrong-template oracle must exhaust the stated
+  CEGIS/solver budget and be reported unsolved, never force-fit.
+
+## Official evaluator lessons, 28 Dec 2026
+
+- Execution solved is not readability solved: AST deobfuscation can pass
+  official execution while n-gram similarity stays near 0.10. Add a gated
+  renaming stage after AST recovery, differential-verified, never before.
+- Decomplexity metrics do not discriminate: shuffled pairings score within
+  noise of real recovery on length and complexity decreases. Never report
+  shrinkage without an execution gate and a shuffled negative control.
+- Timeout noise rule: re-run single execution failures at a higher cap,
+  always beside an original-code control arm, before calling breakage.
+- Denominator discipline: state programs tested over total available,
+  configs, and sample reuse. No leaderboard claim from a stride sample.
