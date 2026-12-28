@@ -13,7 +13,7 @@ oracles, and tests reconstructions with differential tests.
 ![GitHub stars](https://img.shields.io/github/stars/x64vbhv/stormbreaker)
 ![License](https://img.shields.io/github/license/x64vbhv/stormbreaker)
 
-Quick Start · Showcases · Benchmarks · How It Works · Evidence and Limits · FAQ
+[Quick Start](#quick-start) · [Showcases](#showcases) · [Benchmarks](#benchmarks) · [How It Works](#how-it-works) · [Evidence and Limits](#evidence-and-limits) · [FAQ](#faq)
 
 ---
 
