@@ -7,10 +7,10 @@ recorded unless a row says otherwise.
 
 ## Commit association
 
-Results in this file were measured 28 Dec 2026 against pre-audit code at
-or before commit `2d4db37`. They were not measured against later
-credibility-audit branch changes, including the SKILL.md restructure and
-the eval harness. When a result is re-run, record the new date, the exact
+Early results were measured 28 Dec 2026 against pre-audit code at or
+before commit `2d4db37`. Later dated loop sections at the end of this
+file were measured the same day against the then-current skill; each
+carries its own limit and supersedes earlier rows where they conflict. When a result is re-run, record the new date, the exact
 commit, the evaluator, and the attempt budget with the new number. Do not
 carry an old number forward as if it described newer code.
 
@@ -61,7 +61,7 @@ either number without its limit.
 
 | Benchmark | Result | Limit, read with the result |
 |---|---|---|
-| JsDeObsBench hardest configs, custom AST gate | 720/720 on both configs, 120 programs each | Unofficial. Official evaluator not run for this gate, so this is not a leaderboard score. 720 runs are 120 programs x 6 generic stdin inputs per config; a shuffled wrong-program control matched 350/360, so the gate is weak and mainly shows no observed breakage. Public benchmark data carries contamination risk. |
+| JsDeObsBench hardest configs, official test cases | Syntax and execution 117/117 in both configs, shuffled control 0/117, CodeBLEU about 0.499-0.500 after renaming | Unofficial subset, not a leaderboard score. Earlier generic 720/720 gate retired: most originals read stdin and sandbox crash-matching inflated it. CodeBLEU gap is original-author exact names, not execution. Public data contamination risk. |
 | AgentRE-Bench full method | 1.0000/1.0 main, bonus 0.1417 | Unofficial. Public samples, scorer-tuned, not blind, legacy scorer. Not a leaderboard score. Scorer tuning and public-data contamination risk apply. The bonus result is an open failure, see below. |
 | JsDeObsBench official evaluator, small sample | Syntax 60/60, execution 59/60, shuffled control execution 0/60 | Unofficial small sample, not a leaderboard score. Gate can fail on shuffled pairings; does not prove general quality. |
 | SRE-Bench | Not run | Private or hosted benchmark. A paper-reported full-solve result of 31.5% for the strongest frontier agent in that paper is not a Stormbreaker score and is not comparable to rows here. |
@@ -86,7 +86,7 @@ either number without its limit.
 | SQLite trap recovery | Exact, differential 600/600, mutant 0/600 | Own sample. Mutant row is the negative control. |
 | Firmware inflated header | 4 GB declared vs 13 KB actual rejected, config exact | Own sample |
 | Sealed decrypt-at-call oracle | Rate exact, differential 500/500 | Own sample |
-| Harder own VM | 3003/3003, mutant 332/3003, constants 9/9 | Own sample only. Real VMProtect/Themida untested. |
+| Harder own VM | 3003/3003, mutant 332/3003, constants 9/9 | Own sample only. Real VMProtect demo run separately below; Themida/DexGuard untested. |
 | Server-relocated logic | Client leak 0/20, protocol 297/300 in-domain, secret coupons 0/100, extrapolation 40/200 | Own sample. Ceiling measured. |
 | PyArmor PEP 578/669 monitoring | Constants 26/26, functions 11/11, differential 500/500 | Own sample, trial license. RFT/BCC untested. |
 | Non-linear checksum SMT | Quadratic 2000/2000, rolling hash held-out 5000/5000 | Own sample, valid-only reporting mandatory. |
@@ -137,7 +137,7 @@ reported for this test.
 |---|---|---|
 | install.sh, every-agent route | 5/5 directories in a clean-HOME simulation | Simulated install logic, not a test on five real agent installs |
 | Stranger install, clean-HOME simulation | Manual route installed complete copies in 5/5 directories, 9 files each at the time of the test. Clean machine fell back to 1 directory, existing agents only by default, `--all` installed 5/5, re-run was idempotent in the simulation, no nesting observed | File count reflects the repo layout at test time and will change as references are added. The `npx skills` route was checked against published format rules and was not executed. |
-| Distribution readiness | skills.sh format rules checked: name, 237-character description at commit `2d4db37`, license, README install steps. Listing targets and launch drafts are in `docs/distribution.md` | Nothing posted or submitted. Recheck format rules, description length, and SKILL.md length against current files before submitting, because the audit branch restructures SKILL.md. |
+| Distribution readiness | skills.sh format rules checked | Internal listing material is not in the public tree. Recheck format rules against current files before submitting. |
 
 ## Working-note counts, not verified catalog totals
 
@@ -160,11 +160,12 @@ files in this repo, so they are not used as headline claims:
 
 ## Open failures
 
-- AgentRE-Bench bonus dropper result 0.1417 in the unofficial,
-  scorer-tuned, public-sample run. A blind AgentRE-Bench score is
-  unproven.
-- JsDeObsBench official evaluator not run. The custom AST gate result
-  cannot be converted into an official score.
+- AgentRE-Bench bonus dropper result 0.2000 after static vocabulary
+  gates in the unofficial, scorer-tuned, public-sample run (was
+  0.1417). Techniques field complete; decoded strings/C2 and key
+  fields still zero. A blind AgentRE-Bench score is unproven.
+- JsDeObsBench CodeBLEU about 0.500 on the hardest-config subset.
+  Execution passes, exact author names do not recover by usage inference.
 - With vs without comparison not replicated under equal time and token
   budgets, with repeat attempts and a valid and invalid split.
 - PyArmor bytecode internals not recovered. Runtime snapshot recovered
@@ -175,10 +176,11 @@ files in this repo, so they are not used as headline claims:
   the ceiling, not a recovery route.
 - Full VM lifting remains priced, not generally done. I/O equivalence on
   tested cases is the usual deliverable and must be named as such.
-- Benchmark chart image `assets/benchmark-standing.png` predates this
-  audit and needs regeneration so aggregates carry their splits and
-  limits. Until then, this file and the README table control over the
-  chart.
+- CREBench Speck family identification 0/6 on the earlier post-hoc
+  subset. Key extraction now 72/72 on fresh algorithm-blind cases
+  across 8 other algorithms; IV only 3/18. Speck L1 and O3/constxor
+  IV remain open.
+- Themida/DexGuard untested: no legitimate sample route. VMProtect official Linux demo run 28 Dec 2026 (below).
 
 ## Related files
 
@@ -207,10 +209,26 @@ files in this repo, so they are not used as headline claims:
 | Harder head-to-head sample1 finite domain, 1 attempt/arm | Vanilla/Stormbreaker/proxy all valid 180/180, invalid 14/14, boundary 12/12, extrapolation 24/24 | Saturated, finite domain exhaustive probing; proxy is local anti-BLA skill not rea-anti-evasion; self-reported times 3-6 min, no token/cost, no ranking claim |
 | Harder head-to-head sample2 hash-gate continuous, 1 attempt/arm | All arms valid 300/300, invalid 13/13, boundary 12/12, extrapolation 60/60 | Saturated via decoder oracle; Stormbreaker fastest self-reported ~90s vs vanilla ~3min proxy ~2min, 1 attempt only, no superiority claim; next tier needs stateful/anti-hook/VM |
 | CREBench structure rules retest, same 24 subset | L1 15/24 (was 9/24), AES 6/6, RC4 6/6, DES 3/6, Speck 0/6, shuffled 4/24, L2 key 0/24 | Post-hoc tuning on same subset, not fresh blinded, unofficial, no leaderboard comparison; key recovery unclaimed |
-| Real VMProtect/Themida/DexGuard | Not run | No legitimate downloadable sample found; paid Windows/quote-only trial; own VM substitute only |
+| VMProtect official Linux demo 3.12.0 build 2903 | Valid 300/300, invalid 58/58, boundary 80/80, mutant differs 4/4 | Own ELF, SDK virtualization marker on pricing logic, sandboxed runs, demo banner stripped for comparison. Demo build, not paid Ultimate config; behavior equivalence only, VM internals not lifted. Themida/DexGuard still not run: Windows-only / quote-only. |
 | AgentRE bonus | 0.1417 open | Blocked, not routed around |
 
 ## Continuous loop, 28 Dec 2026
 | Stateful decoder + anti-hook profile gradient, own sample | Naive cached/hooked 10/15, fresh-state plain-anchor 15/15, mutant 10/15 | Own hand-built sample, deterministic mechanism test, not agent head-to-head; next separating tier still needs blind attempts |
 | Crypto two-witness classifier, fresh synthetic feature records | Old block-size rule 300/400 (Speck 0/100), ARX rotation-pair + Feistel/perm/S-box rule 400/400 | Synthetic feature records only, not CREBench decompiled code; CREBench Speck 0/6 and L2 key 0/24 remain open until fresh blinded cases |
 | Evals sanity + frontmatter rerun | PASS, mutant FAIL expected, frontmatter ok, skill copies synced 279 lines | Grader sanity only, not agent performance |
+
+## Renaming loop, 28 Dec 2026
+| JsDeObsBench hardest configs + deterministic semantic renaming | exe 117/117 both configs (unchanged), shuffled renamed 0/117, CodeBLEU 0.4969 to 0.4994 (C77-0) and 0.4986 to 0.5004 (high), n-gram +0.005 both, syntax match unchanged | subset, no leaderboard claim; usage-inferred names only, original never consulted; 2/117 programs per config use eval and were left unrenamed; CodeBLEU dataflow component is nondeterministic across processes unless PYTHONHASHSEED is pinned, unpinned mean swing about 0.001 exceeds the renaming delta; renaming buys readability, not similarity score |
+
+## Zero-rows loop, 28 Dec 2026
+| CREBench L2 key extraction, fresh 8 algorithms (ARIA, Camellia, ChaCha20, IDEA, LEA, SEED, Serpent, TEA) x 3 key modes x 3 difficulties | Key 72/72 (every algorithm, key mode and difficulty 24/24 or 9/9), mode inferred 72/72, IV 3/18 | Unofficial, public samples, algorithm-blind case dirs, predictions hashed before grading. Static read of challenge ELF bytes in sandbox, binary never executed. Root cause of prior 0/24: decompile text holds only the builder expression referencing a DAT_ rodata table; text-only control here 0/72, shifted-table control 0/72. IV emitted only for O0 immediate-block cases; O3/constxor IV not recovered. Not a leaderboard score. |
+| Server-relocated logic, fresh own sample, full-domain probing | In-domain 298/300, known promo 99/100, extrapolation 121-2000 200/200 and 2001-10000 200/200 (was 40/200), invalid/double-invalid 100/100, client leak 0/20, secret coupons 0/100 | Own sample, 15,231 queries. Domain discovered by boundary probing, kinks and cap recovered exactly, minimum never bound (floor bound only). Secret coupons remain ceiling: exact-match oracle, no case/space/prefix leak, dictionary 1,334 plus 5,000 random guesses 0 hits at about 3,000 queries/s measured; exhaustive search bound stated, not attempted. Mutant control 0/300 in-domain; cap-plateau mutant passes by construction. |
+| AgentRE-Bench bonus L13 static vocabulary gates | Bonus 0.1417 to 0.2000, main stays 1.0000, techniques field 1.0, no hallucinations | Unofficial, public samples, legacy scorer, thresholds post-hoc on these samples, samples compiled and stripped in sandbox and never executed. Seven missing labels recovered by global evidence gates; false C2 replaced with null. Shuffled-feature control: bonus stays 0.1417, main drops to 0.925. Remaining bonus fields (decoded C2/strings, encryption key/algorithm/storage, anti-analysis, protocol) still 0; static XOR/RC4 decoder attempt with 119 candidate keys found no string table. Not a leaderboard score. |
+| Themida/DexGuard | Not run | No legitimate sample route; VMProtect demo now run, see above. |
+
+## A-Z regression sweep, 28 Dec 2026
+| Frontmatter, evals sanity, install, links, badges | Frontmatter ok; evals sanity PASS with mutant FAIL expected; install.sh clean HOME default 1 dir, rerun idempotent, --all 5 dirs; 0 broken local links, 6/6 nav anchors resolve; 7/7 external badge/icon URLs HTTP 200 SVG | Regression checks only, not agent performance. npx route not re-executed in this sweep. |
+| Fresh own-sample differential, encoded constants + decoys | Valid 600/600, invalid 200/200 separate, boundary 72/72, extrapolation 200/200; mutant valid 127/600, boundary 48/72, extrapolation 0/200 | Own analyst-authored sample, mechanism regression, not blind, not a success rate. |
+| Native stripped O2 differential | 400/400, mutant 0/400 | Own trivial sample, grader regression only. |
+| Catalog count consistency | SKILL counts aligned to README reproducible counts: 34 agent-skill entries, 46+6 web rows, 69 native rows, 72 papers | Earlier SKILL wording said about 45/44 and conflicted with README; fixed same cycle. |
+| Heavy benchmarks in this sweep | JsDeObsBench, AgentRE-Bench, CREBench not re-run; VMProtect demo and BLA head-to-head running as separate parallel tracks | Earlier rows stand with their limits; do not carry them forward as describing newer code. Docker not needed for this light sequential battery; no Mac storage touched. |

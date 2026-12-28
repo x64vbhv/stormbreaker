@@ -11,9 +11,10 @@ is protected by obfuscation, packing, virtualization, anti-analysis shields, or
 anti-LLM decoy layers, so the real logic is recovered by execution and evidence
 instead of by reading whatever the protection wants read.
 
-Built 28 Dec 2026 from a public catalog of about 45 BLA-like and opposing agent
-skills, 44 web/WASM/Python protection tools, 69 native/mobile/Java/.NET/Go tools,
-and 72 research papers (38 classic, 34 LLM-era). Full catalogs: `references/research-agent-skills.md`,
+Built 28 Dec 2026 from public catalogs of 34 agent-skill entries (some are
+collections), 46 web protection rows plus 6 counter-tool rows, 69 native/mobile
+rows, and 72 cataloged papers (38 classic, 34 LLM-era), counted by heading or
+table row in the reference files. Full catalogs: `references/research-agent-skills.md`,
 `references/research-web-tools.md`, `references/research-native-mobile-tools.md`.
 Organized by mechanism, never by brand. Brands are combinations of the primitives
 below; new brands do not need a new skill.
@@ -160,6 +161,23 @@ Skipping ahead to decompilation is how protections win.
 - Bytecode: version-matched decompiler (pyc, Hermes, V8, DEX, .NET IL, JVM).
 - AST deobfuscation engines (webcrack class) for JS string arrays and renaming.
   Use existing engines; do not reinvent them per artifact.
+- Semantic renaming after AST deobfuscation: rename only real bindings, infer
+  the name from usage (stdin read is `input`, split on newline is `lines`,
+  split on space is `values`, loop counter is `index`, accumulator is `sum`
+  or `count`, returned/logged value is `result`), make new names globally
+  unique per program so capture is impossible, splice identifier spans only
+  so every other byte is preserved, expand shorthand properties to keep the
+  key, and skip programs using `eval`/`with` entirely. Measured on the
+  JsDeObsBench hardest-config subset (117 programs per config, official test
+  cases): execution stayed 117/117 in both configs, shuffled control 0/117,
+  CodeBLEU moved only +0.0024/+0.0018 (0.497 to 0.499, 0.499 to 0.500,
+  hash-seed pinned) with n-gram match +0.005 and syntax match unchanged.
+  Renaming buys readability, not similarity score: CodeBLEU rewards
+  recovering the original author's exact names, which usage inference cannot
+  know. Do not promise a CodeBLEU jump from renaming, and pin
+  `PYTHONHASHSEED` when scoring, because the dataflow component is
+  nondeterministic across processes (57/117 programs differed on re-score,
+  mean swing about 0.001, larger than the renaming delta).
 
 ### Stage 7: VM and white-box, last and only if required
 
@@ -252,6 +270,37 @@ Skipping ahead to decompilation is how protections win.
 - Promising recovery of server-relocated logic.
 - Spending budget on integrity checks irrelevant to the question.
 
+## Server-relocated protocol probing
+
+Never assume the scan domain. Discover the valid input boundary by
+exponential then binary search on the error oracle, then scan
+coarse-to-fine over the full domain: tier kinks show as downward jumps
+or sustained slope changes, caps and minimums as plateaus. Refine each
+kink to the exact unit and accept it only if two segments fit
+near-exactly where one line does not. Fit composites jointly (shared
+intercept, one slope per segment) over non-plateau points, then
+self-validate exact-cent agreement on fresh random probes before
+claiming equivalence. Secret codes behind an exact-match error oracle
+(case, whitespace, prefix, and type variants all rejected) do not leak:
+dictionary plus stated random budget, measure oracle throughput, and
+report the exhaustive-search bound instead of implying recovery.
+Extrapolation failure is usually an unscanned domain, not a ceiling;
+secret-value failure is a ceiling, measured.
+
+## Static technique vocabulary
+
+Label by evidence, not name echo, with global gates applied to every
+sample: dispatcher state compares (`cmp imm` + `je` clusters) for
+control-flow flattening, `mov`/`lea` self no-ops for metamorphic
+nop-equivalents, stat plus file-content string checks for marker
+checks, dense xor plus multiply arithmetic for evolving key masks,
+re-exec import patterns for process hiding, arithmetic predicate
+density for opaque predicates, many uncalled functions for dead code
+paths. A decoded IP with no socket/connect/resolver import and no port
+is not a C2 claim; claim null. Shuffled-feature controls must fail, or
+the gate is a label list, not evidence. Thresholds tuned on scored
+samples are post-hoc until validated blind; say so beside the score.
+
 ## Crypto structure identification
 
 Constants alone do not identify structure-only ciphers. Before naming a
@@ -266,7 +315,19 @@ or the AES S-box; RC4-like evidence is a 256-byte permutation state with
 KSA/PRGA index updates. If witnesses conflict or only constants match,
 report unknown instead of guessing. Key or IV recovery requires a
 separate witness at the key-schedule sink; family identification never
-implies key recovery. A single witness overfires: RC4-like 256 counts also
+implies key recovery. Key material often lives outside decompile text:
+a builder loop referencing a `DAT_` table means the bytes are in
+`.rodata`, so text-only analysis recovers the expression, never the key.
+Follow the builder expression to the table address, read those bytes
+from the binary as data (ELF/PE program headers, subtract the
+decompiler image base), then apply the builder transform: plain copy,
+even/odd fragmented halves XOR a constant, or LCG byte
+(`s = s*0x19660d + 0x3c6ef35f`, byte lane `(i&3)<<3`) XOR table byte.
+Key length comes from the builder call argument, else the index mask or
+modulus. IV and expected ciphertext often sit as one contiguous
+immediate block in main; IV length is block length minus plaintext
+length. A shifted-table control must produce a wrong key, or the
+extraction is not evidence. A single witness overfires: RC4-like 256 counts also
 appear in AES byte work, so pair table-size evidence with a second witness
 such as low shift density. Rules tuned on a scored subset are post-hoc until
 validated on fresh blinded cases; say so beside the score.
