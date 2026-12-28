@@ -1,30 +1,28 @@
 <div align="center">
 
-![Stormbreaker: Execute. Slice. Prove. Evidence-backed anti-obfuscation for agent skills](assets/hero.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
+  <img alt="Stormbreaker: Execute. Slice. Prove. Recover real logic from protected code without reading the decoys" src="assets/hero-dark.svg" width="100%">
+</picture>
 
-# Stormbreaker
-
-### Execute. Slice. Prove. Recover real logic from protected code without reading the decoys.
-
-</div>
-
-**The anti-obfuscation agent skill.** Protection tools now blind AI
+**The anti-obfuscation agent skill.** Protection tools blind AI
 reverse-engineering agents with decoy functions, honey source maps, giant
 identifiers, token-budget tar pits, and prompt bait. Stormbreaker executes
 first, measures coverage, slices backwards from sinks, treats decoders as
 oracles, and proves every reconstruction with differential tests.
 
-<div align="center">
-
 [![GitHub stars](https://img.shields.io/github/stars/x64vbhv/stormbreaker?style=for-the-badge&color=1f6feb)](https://github.com/x64vbhv/stormbreaker/stargazers)
 [![License](https://img.shields.io/github/license/x64vbhv/stormbreaker?style=for-the-badge&color=8957e5)](LICENSE)
 [![Last commit](https://img.shields.io/github/last-commit/x64vbhv/stormbreaker?style=for-the-badge&color=238636)](https://github.com/x64vbhv/stormbreaker/commits/main)
 
-[Quick Start](#quick-start) · [Showcases](#showcases) · [Benchmarks](#benchmarks) · [How It Works](#how-it-works) · [Evidence and Limits](#evidence-and-limits) · [FAQ](#faq)
+[Quick Start](#quick-start) · [Demo](#demo) · [Showcases](#showcases) · [Benchmarks](#benchmarks) · [How It Works](#how-it-works) · [Evidence and Limits](#evidence-and-limits) · [FAQ](#faq)
+
+```bash
+npx skills add x64vbhv/stormbreaker
+```
 
 </div>
-
----
 
 > [!WARNING]
 > **Authorized use only.** Artifacts you own or are authorized to test: your
@@ -35,6 +33,8 @@ oracles, and proves every reconstruction with differential tests.
 | Without Stormbreaker | With Stormbreaker |
 |---|---|
 | Agent reads top to bottom, burns budget on decoys that never run, trusts planted names and comments, reconstructs logic that was never real. | Pre-pass strips bait before reading. Coverage shows what decides. Slicing discards the rest. Reconstruction ships only with differential proof and a negative control. |
+
+<img alt="Features: coverage witness, sink slicing, decoder oracles, VM pricing, differential proof, fail-closed" src="assets/features.svg" width="100%">
 
 ## Quick start
 
@@ -51,19 +51,19 @@ not recover and why.
 ```
 
 <details>
-<summary>Manual install for every agent</summary>
+<summary><strong>Manual install for every agent</strong></summary>
 
-Clone and run the installer. It installs into the agent skills
-directories that already exist on your machine (Muse, Codex, Cursor,
-OpenCode, agents) and creates none you do not use:
+Clone and run the installer. It installs into the agent skills directories
+that already exist on your machine (Muse, Codex, Cursor, OpenCode, agents)
+and creates none you do not use:
 
 ```bash
 git clone https://github.com/x64vbhv/stormbreaker /tmp/stormbreaker
 cd /tmp/stormbreaker && ./install.sh
 ```
 
-`./install.sh --all` creates and installs into every common agent
-directory instead. Re-running is safe; it overwrites the skill copy.
+`./install.sh --all` creates and installs into every common agent directory
+instead. Re-running is safe; it overwrites the skill copy.
 
 Project-local instead of global: copy the whole skill folder contents
 (`SKILL.md`, `skill.yaml`, `references/`, `scripts/`) into your repo at
@@ -71,6 +71,13 @@ Project-local instead of global: copy the whole skill folder contents
 `SKILL.md` alone leaves the reference catalogs behind.
 
 </details>
+
+## Demo
+
+<img alt="Terminal demonstration: install Stormbreaker, recover pricing logic, prove 1200 of 1200 held-out with a mutant control" src="assets/terminal-demo.svg" width="100%">
+
+*Animated summary of the measured A/B run below. Numbers are from that run,
+not a live recording.*
 
 ## Showcases
 
@@ -83,7 +90,7 @@ Named cases from brutal testing on our own samples, differential-graded:
 | **Debug-protection hang** | javascript-obfuscator maximum never exits, coverage never flushes | Inspector-protocol coverage closed it in 610 ms |
 | **PyArmor snapshot** | Best static hiding tested, zero leaks | Runtime snapshot constants 17/18, differential 300/300 |
 | **Checksum synthesis** | Linear checksum hidden behind encoding | Exact from about 3.3k oracle queries, 2000/2000 |
-
+| **Blind analyst** | Fresh protected sample, analyst never saw the original | Exact, held-out 6000/6000, boundary 4096/4096 |
 
 ## In the box
 
@@ -94,9 +101,6 @@ Named cases from brutal testing on our own samples, differential-graded:
 | **158 cataloged tools and skills** | Defensive shields, opposing RE skills, web and native protectors, each verified or labeled claim. See `references/`. |
 | **86 papers absorbed** | Classic deobfuscation plus LLM-era evidence, each turned into a decision rule. |
 | **Measured benchmarks** | Differential grading and negative controls on every run. Paper ceilings labeled, never claimed. |
-
-Also in the box, honestly perpetually behind: new shields ship weekly, the
-catalog chases them, and the catalog is maintained against current releases.
 
 ## Use it when
 
@@ -118,18 +122,22 @@ Any agent that reads `SKILL.md`. One install command, no runtime dependency.
 | skills.sh compatible agents | `npx skills add x64vbhv/stormbreaker` |
 | Anything else | Copy `SKILL.md`, `skill.yaml`, `references/`, `scripts/` into its skills directory |
 
-
 ## Evidence: with vs without
 
 Fresh own sample, pricing plus checksum, javascript-obfuscator high:
 1,806 B to 28,136 B, one line. Two independent agent attempts, same model,
 neither saw the original or grader. Held-out grading on 1,200 cases.
 
-![Protected code in, proven logic out: before 28136 bytes one line, after recovered logic, 491/1200 without skill, 1200/1200 with Stormbreaker](assets/before-after.png)
+![Protected code in, proven logic out: 491/1200 without skill, 1200/1200 with Stormbreaker](assets/before-after.png)
+
+<details>
+<summary><strong>Terminal evidence cards</strong></summary>
 
 ![Without Stormbreaker: 491/1200, strings guessed wrong, no self-proof](assets/evidence-without.png)
 
 ![With Stormbreaker: 1200/1200, all exact via decoder oracle, self-proof 32930/32930](assets/evidence-with.png)
+
+</details>
 
 | Measure | Without skill | With Stormbreaker |
 |---|---|---|
@@ -137,7 +145,6 @@ neither saw the original or grader. Held-out grading on 1,200 cases.
 | String keys and errors | guessed wrong | all exact via decoder oracle |
 | Self-proof | none | 32,930/32,930 vs protected |
 | Elapsed | 38 s, stuck, stopped early | 182 s |
-
 
 What the agent actually faces, first 500 bytes of the protected artifact:
 
@@ -179,46 +186,54 @@ function quote(input) {
 
 ## Benchmarks
 
-![Stormbreaker benchmark standing](assets/benchmark-standing.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/benchmark-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/benchmark-light.svg">
+  <img alt="Benchmark standing: blind analyst 6000/6000, AgentRE-Bench main 1.0000, with-skill A/B 1200/1200, JsDeObs official exe 59/60, without-skill 491/1200" src="assets/benchmark-dark.svg" width="100%">
+</picture>
 
-*Measured 28 Dec 2026, differential-graded with negative controls. Green: public benchmark and real-time runs. Blue: own-sample brutal tests, including the blind analyst run. Paper ceilings are in the table below, not on the chart.*
+*Measured 28 Dec 2026, differential-graded with negative controls. Green:
+public benchmark and blind runs. Blue: own-sample brutal tests. Paper
+ceilings are in the table, not plotted as scores. Full list with limits:
+[BENCHMARKS.md](BENCHMARKS.md).*
 
 | Benchmark | Result | Limit |
 |---|---|---|
-| JsDeObsBench hardest configs, AST gate | official evaluator exe 59/60, syntax 60/60 | sandboxed, official evaluator not run, generic stdin cap stated |
-| Real-time fresh sample, 4 protectors | 237/237 per artifact | own sample, not blind |
+| JsDeObsBench hardest, official evaluator | exe 59/60, syntax 60/60, shuffled control 0/60 | 60 programs, no leaderboard claim |
+| Blind analyst, fresh protected sample | exact, held-out 6000/6000, boundary 4096/4096 | own sample, hand-built protection |
 | AgentRE-Bench full method | 1.0000/1.0 main, bonus 0.1417 | public samples, scorer-tuned, not blind |
+| Real-time fresh sample, 4 protectors | 237/237 per artifact | own sample, not blind |
 | State machine adversarial grid | 1482/1482 | own sample |
 | VM variants + fake dispatcher | 557/557, fake rejected 0/18 vs 18/18 | own sample, readable handlers |
-| Blind analyst, fresh protected sample | exact, held-out 6000/6000, boundary 4096/4096 | own sample, hand-built protection, analyst never saw original |
+| Java ProGuard / Go garble / .NET IL | 400/400 each | own samples, constants leak plaintext |
 
 Paper ceilings, labeled paper: Tigress virtualized 78.8 percent, SRE-Bench
 full solve 31.5 percent for the strongest frontier agent.
 
 ## How it works
 
-```mermaid
-flowchart LR
-  A[Pre-pass sanitize] --> B[Behavior map]
-  B --> C[Coverage witness]
-  C --> D[Sink-backward slice]
-  D --> E[Decoder oracle]
-  E --> F[Reconstruct]
-  F --> G[Differential proof]
-  classDef strip fill:#1f6feb,color:#fff,stroke:#1f6feb
-  classDef witness fill:#8957e5,color:#fff,stroke:#8957e5
-  classDef prove fill:#238636,color:#fff,stroke:#238636
-  class A,B strip
-  class C,D,E witness
-  class F,G prove
-```
+<img alt="Pipeline: pre-pass, behavior map, coverage, sink slice, decoder oracle, reconstruct, differential proof" src="assets/architecture.svg" width="100%">
 
 Built from a public catalog of about 45 agent skills, 44 web tools, 69
-native/mobile tools, and 71 research papers, organized by **15 mechanism
+native/mobile tools, and 86 research papers, organized by **15 mechanism
 primitives** with a counter each: renaming, string encoding, control-flow
 flattening, MBA arithmetic, decoys, virtualization, packing, bytecode,
 anti-debug, integrity seals, polymorphism, anti-LLM budget layers, RASP,
 server relocation, watermarking.
+
+<details>
+<summary><strong>The counter-method in detail</strong></summary>
+
+1. **Scope first.** Authorization, baseline behavior, the exact question.
+2. **Pre-pass.** Strip prompt bait, quarantine names, cap identifier length.
+3. **Behavior map.** Black-box probing before reading protected text.
+4. **Coverage witness.** What actually runs decides; decoys do not.
+5. **Sink-backward slice.** Keep only what feeds an observable output.
+6. **Decoder oracle.** Exact constants from execution, never from guessing.
+7. **Reconstruct.** Rename by evidence, behavior signatures over names.
+8. **Differential proof.** Held-out grid, negative control, fail-closed.
+
+</details>
 
 ## Evidence and limits
 
@@ -229,15 +244,12 @@ server relocation, watermarking.
 | Fresh random-constant suite | 300/300, negative control failed 15/60 | template contamination stated |
 | Custom bytecode VM | constants in 5 oracle queries, I/O equivalence | full lifting priced, not done |
 | js-confuser maximum | logic by probing, checksum partial | inner readability not recovered |
+| PyArmor audit + monitoring | constants 26/26, functions 11/11, 500/500 | RFT/BCC modes trial-blocked |
+| Non-linear checksum SMT | quadratic 2000/2000, rolling hash 5000/5000 | wrong template unsolved at budget |
 
 Honest ceilings: server-relocated logic is not in the client; full VM lifting
 and white-box crypto are routinely uneconomic; no claim without differential
 tests; modeled numbers are labeled modeled.
-
-## Format coverage
-
-JS/TS and Electron, WASM, Python, Android, iOS, Java/Kotlin, .NET, Go/Rust,
-Flutter and React Native, native binaries, model and database files.
 
 ## Why this exists
 
@@ -255,14 +267,29 @@ Flutter and React Native, native binaries, model and database files.
 
 ## FAQ
 
-**Is this a deobfuscator tool?** No, it is a skill: the counter-method, the
-order to apply it, reference catalogs, and scripts. The agent runs the tools.
+<details>
+<summary><strong>Is this a deobfuscator tool?</strong></summary>
 
-**Does it beat virtualization?** It prices it. Oracle-first recovery and I/O
-equivalence usually answer the real question; full lifting is last resort
-with handler coverage reported.
+No, it is a skill: the counter-method, the order to apply it, reference
+catalogs, and scripts. The agent runs the tools.
 
-**Why publish failures?** A counter-skill hiding failures is marketing.
+</details>
+
+<details>
+<summary><strong>Does it beat virtualization?</strong></summary>
+
+It prices it. Oracle-first recovery and I/O equivalence usually answer the
+real question; full lifting is last resort with handler coverage reported.
+
+</details>
+
+<details>
+<summary><strong>Why publish failures?</strong></summary>
+
+A counter-skill hiding failures is marketing. Open failures are listed in
+[BENCHMARKS.md](BENCHMARKS.md).
+
+</details>
 
 ## Repository layout
 
@@ -270,14 +297,14 @@ with handler coverage reported.
 - `BENCHMARKS.md` every measured result with limits
 - `references/` research catalogs
 - `scripts/` coverage summarizer and checks
-- `assets/` hero, evidence, benchmark graph
+- `assets/` hero, logo, demo, diagram, evidence, benchmark chart
 - `install.sh` installer for existing agent directories, `--all` for every agent
-- `docs/distribution.md` listing readiness and launch drafts
 
 ## Contributing
 
 New mechanisms, measured counter-results on your own samples, failure reports
 with reproduction. Claims need deterministic grading and a negative control.
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Security
 
@@ -290,3 +317,9 @@ Active development. Commits and edits; no versioned releases until stable.
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+<div align="center">
+
+<img alt="Stormbreaker: Execute. Slice. Prove. Authorized artifacts only" src="assets/footer.svg" width="100%">
+
+</div>
