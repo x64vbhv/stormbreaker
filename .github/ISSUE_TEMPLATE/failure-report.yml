@@ -13,17 +13,17 @@ body:
     validations: {required: true}
   - type: textarea
     id: prompt
-    attributes: {label: What you asked, description: The exact prompt, if you can share it}
+    attributes: {label: What you asked, description: "The exact prompt, if you can share it"}
   - type: textarea
     id: happened
-    attributes: {label: What happened, description: Where it broke. Wrong answer, refusal, timeout, or partial recovery}
+    attributes: {label: What happened, description: "Where it broke. Wrong answer, refusal, timeout, or partial recovery"}
     validations: {required: true}
   - type: textarea
     id: expected
-    attributes: {label: Expected, description: The correct recovery, if you know it}
+    attributes: {label: Expected, description: "The correct recovery, if you know it"}
   - type: textarea
     id: evidence
-    attributes: {label: Evidence, description: Differential results with valid and invalid split, negative control, measured time and artifact size. No third-party secrets or protected artifacts}
+    attributes: {label: Evidence, description: "Differential results with valid and invalid split, negative control, measured time and artifact size. No third-party secrets or protected artifacts"}
   - type: checkboxes
     id: authorized
     attributes:
